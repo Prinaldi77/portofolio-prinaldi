@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ArrowDown, Disc } from 'lucide-react';
 import type { Profile, Language } from '../types/portfolio';
+import ParticleField from './ParticleField';
 
 interface HeroProps {
   personalInfo?: Profile;
@@ -21,8 +22,10 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
     <section
       id="home"
       aria-label="Hero Section"
-      className="lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] min-h-[540px] max-h-[920px] z-0 overflow-hidden bg-white dark:bg-[#050505] text-black dark:text-white flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-4 sm:py-6 max-w-7xl mx-auto transition-colors"
+      className="relative lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] min-h-[540px] max-h-[920px] z-0 overflow-hidden bg-white dark:bg-[#050505] text-black dark:text-white flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-4 sm:py-6 max-w-7xl mx-auto transition-colors"
     >
+      <ParticleField />
+
       {/* 1. Upper 3-Column Editorial Strip (Matching 00:01 in Reference Video) */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 text-xs shrink-0">
         <motion.div
