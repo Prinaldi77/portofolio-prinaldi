@@ -1,12 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Download, GraduationCap, Code2, MapPin } from 'lucide-react';
-import type { Profile, Language } from '../types/portfolio';
+import { ArrowUpRight, Download, GraduationCap, MapPin, Code2 } from 'lucide-react';
+import type { Profile, Project, Language } from '../types/portfolio';
 import SectionHeader from './SectionHeader';
+import PrintScatter, { type PrintScatterItem } from './PrintScatter';
 
 interface AboutSectionProps {
   personalInfo?: Profile;
   profile?: Profile;
+  projects?: Project[];
   currentLang?: Language;
   downloadCvLabel?: string;
   hireMeLabel?: string;
@@ -15,6 +17,7 @@ interface AboutSectionProps {
 export const AboutSection: React.FC<AboutSectionProps> = ({
   personalInfo,
   profile,
+  projects = [],
   currentLang = 'id',
   downloadCvLabel,
 }) => {
@@ -32,6 +35,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
     { symbol: '#', label: 'SUPABASE & SQLITE', href: '#skills' },
     { symbol: '*', label: isId ? 'AKADEMIK IPK 3.84' : 'GPA 3.84 UNIKU', href: '#awards' },
     { symbol: 'o', label: isId ? 'POTRET PROFIL FIG.01' : 'PORTRAIT FIG.01', href: '#about' },
+  ];
+
+  const prints: PrintScatterItem[] = [
+    {
+      src: photoUrl,
+      alt: data?.name || 'Muhamad Prinaldi',
+      caption: `FIG. 01 · ${data?.role || 'Full Stack Developer'}`,
+      tone: 'portrait',
+    },
+    ...projects.slice(0, 4).map((project, index) => ({
+      src: project.imageUrl,
+      alt: project.imageAlt ?? project.title,
+      caption: `FIG. 0${index + 2} · ${project.category}`,
+      tone: 'work' as const,
+    })),
   ];
 
   return (
@@ -78,149 +96,115 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </a>
         </div>
 
-        {/* Main 2-Column Scene 2 Layout: 3-Line Editorial Statement (Left) + Single Personal Portrait Card (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-          {/* Left Column (7 Cols): Giant 3-Line Statement + Narrative + Credentials */}
+        {/* SCENE 2: prints develop and stream out of the darkroom around the statement */}
+        <PrintScatter prints={prints}>
+          <div className="flex items-center gap-2.5">
+            <Code2 className="w-3.5 h-3.5 text-amber-400" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-amber-400">
+              {isId ? 'PENDEKATAN REKAYASA' : 'ENGINEERING PHILOSOPHY'}
+            </span>
+          </div>
+
+          <h2 className="mt-5 font-display font-black text-[38px] leading-[0.98] tracking-[-0.04em] sm:text-5xl lg:text-[58px]">
+            <span className="block">{isId ? 'Merekayasa' : 'Engineering'}</span>
+            <span className="block text-neutral-400">{isId ? 'Sistem Digital' : 'Functional'}</span>
+            <span className="block">{isId ? 'Fungsional.' : 'Web Systems.'}</span>
+          </h2>
+
+          {data?.aboutHeadline && (
+            <p className="mt-5 max-w-md text-xs leading-relaxed text-neutral-300 sm:text-sm">{data.aboutHeadline}</p>
+          )}
+
+          <a
+            href="#projects"
+            className="mt-7 inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-white text-black font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-neutral-200 transition-colors"
+          >
+            <span>{isId ? 'LIHAT KARYA' : 'VIEW WORK'}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+
+          <div className="mt-6 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+            <MapPin className="w-3 h-3 text-amber-400" />
+            <span>{data?.locationCity || 'BANDUNG, ID'}</span>
+          </div>
+        </PrintScatter>
+
+        {/* Narrative + credentials sit under the scene so the print wall keeps the stage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mt-12 sm:mt-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 flex flex-col justify-between"
+            className="lg:col-span-7 space-y-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal"
           >
-            {/* Giant 3-Line Statement */}
-            <div className="mb-8">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-500">
-                  // {isId ? 'PENDEKATAN REKAYASA' : 'ENGINEERING PHILOSOPHY'}
-                </span>
-                <span className="w-6 h-6 rounded-full border border-neutral-300 dark:border-white/20 flex items-center justify-center text-xs font-mono">
-                  <Code2 className="w-3.5 h-3.5" />
-                </span>
-              </div>
-
-              <h2 className="font-display font-black text-4xl sm:text-6xl lg:text-[64px] tracking-[-0.04em] leading-[0.96] text-black dark:text-white">
-                <span className="block">{isId ? 'Merekayasa' : 'Engineering'}</span>
-                <span className="block text-neutral-500 dark:text-neutral-400">
-                  {isId ? 'Sistem Digital' : 'Functional'}
-                </span>
-                <span className="block">{isId ? 'Fungsional.' : 'Web Systems.'}</span>
-              </h2>
-            </div>
-
-            {/* 3 Narrative Paragraphs */}
-            <div className="space-y-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal mb-8">
-              {paragraphs.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
-
-            {/* Bottom 2 Credential & Action Boxes */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-neutral-200 dark:border-white/10">
-              {/* Box 1: Academic Credentials */}
-              <div className="p-5 rounded-2xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11] flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold text-amber-600 dark:text-amber-500 uppercase">
-                    <GraduationCap className="w-4 h-4" />
-                    <span>{academic?.graduationBadge || 'SEMESTER 5'}</span>
-                  </div>
-                  <div className="font-display font-bold text-base text-black dark:text-white">
-                    {academic?.university || 'UNIVERSITAS KUNINGAN'}
-                  </div>
-                  <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
-                    {academic?.major || 'Teknik Informatika (Semester 5)'}
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-neutral-200 dark:border-white/10 flex items-center justify-between text-xs font-mono">
-                  <span className="text-neutral-600 dark:text-neutral-400">
-                    {academic?.gpaLabel || 'IPK'}: {academic?.gpaScore || '3.84'} / 4.00
-                  </span>
-                  <span className="font-bold text-black dark:text-white">
-                    {academic?.gpaStatus || 'SANGAT MEMUASKAN'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Box 2: Download CV Action Box */}
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-5 rounded-2xl border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black flex flex-col justify-between group hover:opacity-95 transition-opacity select-none"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-700">
-                      CURRICULUM VITAE
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                  <div className="font-display font-bold text-base sm:text-lg tracking-tight">
-                    {cvBtnText}
-                  </div>
-                  <div className="text-xs text-neutral-300 dark:text-neutral-700 mt-1">
-                    {isId
-                      ? 'Dokumen PDF lengkap (proyek, keahlian & akademik)'
-                      : 'Complete PDF format (projects, stack & academic record)'}
-                  </div>
-                </div>
-
-                <div className="mt-4 pt-3 border-t border-neutral-700 dark:border-neutral-300 flex items-center gap-2 text-xs font-mono font-bold">
-                  <Download className="w-3.5 h-3.5" />
-                  <span>resume.pdf</span>
-                </div>
-              </a>
-            </div>
+            <span className="block font-mono text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-500">
+              // {isId ? 'CATATAN LAPANGAN' : 'FIELD NOTES'}
+            </span>
+            {paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
           </motion.div>
 
-          {/* Right Column (5 Cols): Dedicated Personal Portrait Frame (Only personal photo, no rotating project images) */}
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col items-center lg:items-end"
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4"
           >
-            <div className="w-full max-w-[380px] rounded-3xl overflow-hidden border border-neutral-200 dark:border-white/15 bg-neutral-900 text-white shadow-2xl group">
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-950">
-                <img
-                  src={photoUrl}
-                  alt={data?.name || 'Muhamad Prinaldi'}
-                  className="w-full h-full object-cover object-[48%_68%] scale-[1.18] grayscale group-hover:grayscale-0 group-hover:scale-[1.22] transition-all duration-700"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/25" />
-
-                {/* Top Portrait Badge */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/15 font-mono text-[10px] font-bold text-amber-400 uppercase tracking-wider">
-                    {isId ? 'POTRET RESMI' : 'OFFICIAL PORTRAIT'}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-black/70 font-mono text-xs font-bold text-white/90">
-                    FIG. 01
-                  </span>
+            {/* Academic Credentials */}
+            <div className="p-5 rounded-2xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11] flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold text-amber-600 dark:text-amber-500 uppercase">
+                  <GraduationCap className="w-4 h-4" />
+                  <span>{academic?.graduationBadge || 'SEMESTER 5'}</span>
                 </div>
-
-                {/* Bottom Portrait Caption */}
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="font-display font-bold text-lg text-white leading-tight">
-                    {data?.name || 'MUHAMAD PRINALDI'}
-                  </h3>
-                  <p className="font-mono text-[11px] text-neutral-300 mt-1">
-                    {data?.role || 'Full Stack Developer'} // UNIKU
-                  </p>
-
-                  <div className="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between font-mono text-[10px] text-neutral-300">
-                    <span className="font-bold text-white">[ FIG. 01 ]</span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-amber-400" />
-                      <span>{data?.locationCity || 'BANDUNG, ID'}</span>
-                    </span>
-                  </div>
+                <div className="font-display font-bold text-base text-black dark:text-white">
+                  {academic?.university || 'UNIVERSITAS KUNINGAN'}
+                </div>
+                <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
+                  {academic?.major || 'Teknik Informatika (Semester 5)'}
                 </div>
               </div>
+
+              <div className="mt-4 pt-3 border-t border-neutral-200 dark:border-white/10 flex items-center justify-between text-xs font-mono">
+                <span className="text-neutral-600 dark:text-neutral-400">
+                  {academic?.gpaLabel || 'IPK'}: {academic?.gpaScore || '3.84'} / 4.00
+                </span>
+                <span className="font-bold text-black dark:text-white">
+                  {academic?.gpaStatus || 'SANGAT MEMUASKAN'}
+                </span>
+              </div>
             </div>
+
+            {/* Download CV */}
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-5 rounded-2xl border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black flex flex-col justify-between group hover:opacity-95 transition-opacity select-none"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-700">
+                    CURRICULUM VITAE
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+                <div className="font-display font-bold text-base sm:text-lg tracking-tight">{cvBtnText}</div>
+                <div className="text-xs text-neutral-300 dark:text-neutral-700 mt-1">
+                  {isId
+                    ? 'Dokumen PDF lengkap (proyek, keahlian & akademik)'
+                    : 'Complete PDF format (projects, stack & academic record)'}
+                </div>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-neutral-700 dark:border-neutral-300 flex items-center gap-2 text-xs font-mono font-bold">
+                <Download className="w-3.5 h-3.5" />
+                <span>resume.pdf</span>
+              </div>
+            </a>
           </motion.div>
         </div>
       </div>
