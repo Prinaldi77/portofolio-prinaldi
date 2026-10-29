@@ -43,7 +43,7 @@ const developer = {
   locationCity: 'BANDUNG, ID',
   email: 'muhamadprinaldi123@gmail.com',
   resumeUrl: '/resume.pdf',
-  photoUrl: '/assets/photo-pribadi.jpeg',
+  photoUrl: '/assets/photo-pribadi-print.jpg',
   statusText: 'AVAILABLE FOR WORK',
   currentDateText: '15 OCT 2026',
   academic: {

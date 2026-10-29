@@ -24,7 +24,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const data = profile || personalInfo;
   const isId = currentLang === 'id';
 
-  const photoUrl = data?.photoUrl || '/assets/photo-pribadi.jpeg';
+  const photoUrl = data?.photoUrl || '/assets/photo-pribadi-print.jpg';
   const resumeUrl = data?.resumeUrl || '/resume.pdf';
   const paragraphs = data?.about || [];
   const academic = data?.academic;
@@ -44,7 +44,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       caption: `FIG. 01 · ${data?.role || 'Full Stack Developer'}`,
       tone: 'portrait',
     },
-    ...projects.slice(0, 4).map((project, index) => ({
+    ...projects.slice(0, 3).map((project, index) => ({
       src: project.imageUrl,
       alt: project.imageAlt ?? project.title,
       caption: `FIG. 0${index + 2} · ${project.category}`,
@@ -105,7 +105,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             </span>
           </div>
 
-          <h2 className="mt-5 font-display font-black text-[38px] leading-[0.98] tracking-[-0.04em] sm:text-5xl lg:text-[58px]">
+          <h2 className="mt-5 font-display font-black text-[38px] leading-[0.98] tracking-[-0.04em] sm:text-5xl lg:text-[44px] xl:text-[58px]">
             <span className="block">{isId ? 'Merekayasa' : 'Engineering'}</span>
             <span className="block text-neutral-400">{isId ? 'Sistem Digital' : 'Functional'}</span>
             <span className="block">{isId ? 'Fungsional.' : 'Web Systems.'}</span>
