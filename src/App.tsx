@@ -46,10 +46,9 @@ export const App: React.FC = () => {
 
         {/* Rising Curtain Card Container (BAGIAN [02] s/d [08]) */}
         <div className="relative z-10 bg-white dark:bg-[#050505] rounded-t-[36px] shadow-[0_-20px_50px_rgba(0,0,0,0.45)] border-t border-neutral-200 dark:border-white/15 min-h-screen">
-          {/* BAGIAN [02] — Print Wall Statement & Field Notes */}
+          {/* BAGIAN [02] — Portrait Statement & Field Notes */}
           <AboutSection
             personalInfo={profile}
-            projects={projects}
             downloadCvLabel={labels.downloadCvButton}
             hireMeLabel={labels.hireMeButton}
             currentLang={lang}

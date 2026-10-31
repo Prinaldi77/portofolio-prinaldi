@@ -1,14 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Download, GraduationCap, MapPin, Code2 } from 'lucide-react';
-import type { Profile, Project, Language } from '../types/portfolio';
+import type { Profile, Language } from '../types/portfolio';
 import SectionHeader from './SectionHeader';
-import PrintScatter, { type PrintScatterItem } from './PrintScatter';
+import PortraitPrint from './PortraitPrint';
 
 interface AboutSectionProps {
   personalInfo?: Profile;
   profile?: Profile;
-  projects?: Project[];
   currentLang?: Language;
   downloadCvLabel?: string;
   hireMeLabel?: string;
@@ -17,7 +16,6 @@ interface AboutSectionProps {
 export const AboutSection: React.FC<AboutSectionProps> = ({
   personalInfo,
   profile,
-  projects = [],
   currentLang = 'id',
   downloadCvLabel,
 }) => {
@@ -37,20 +35,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
     { symbol: 'o', label: isId ? 'POTRET PROFIL FIG.01' : 'PORTRAIT FIG.01', href: '#about' },
   ];
 
-  const prints: PrintScatterItem[] = [
-    {
-      src: photoUrl,
-      alt: data?.name || 'Muhamad Prinaldi',
-      caption: `FIG. 01 · ${data?.role || 'Full Stack Developer'}`,
-      tone: 'portrait',
-    },
-    ...projects.slice(0, 3).map((project, index) => ({
-      src: project.imageUrl,
-      alt: project.imageAlt ?? project.title,
-      caption: `FIG. 0${index + 2} · ${project.category}`,
-      tone: 'work' as const,
-    })),
-  ];
+  const portraitCaption = `FIG. 01 · ${data?.role || 'Full Stack Developer'}`;
 
   return (
     <section
@@ -96,8 +81,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           </a>
         </div>
 
-        {/* SCENE 2: prints develop and stream out of the darkroom around the statement */}
-        <PrintScatter prints={prints}>
+        {/* SCENE 2: the portrait develops out of the darkroom beside the statement */}
+        <PortraitPrint
+          src={photoUrl}
+          alt={data?.name || 'Muhamad Prinaldi'}
+          caption={portraitCaption}
+        >
           <div className="flex items-center gap-2.5">
             <Code2 className="w-3.5 h-3.5 text-amber-400" />
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-amber-400">
@@ -127,9 +116,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             <MapPin className="w-3 h-3 text-amber-400" />
             <span>{data?.locationCity || 'BANDUNG, ID'}</span>
           </div>
-        </PrintScatter>
+        </PortraitPrint>
 
-        {/* Narrative + credentials sit under the scene so the print wall keeps the stage */}
+        {/* Narrative + credentials sit under the scene */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mt-12 sm:mt-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
