@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   // Track active section while scrolling for the sliding pill indicator
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'skills', 'projects', 'awards', 'certifications', 'organizations', 'contact'];
+    const sectionIds = ['home', 'about', 'skills', 'projects', 'organizations', 'contact'];
     const handleScroll = () => {
       const scrollY = window.scrollY;
       if (scrollY < 260) {
@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         if (el) {
           const rect = el.getBoundingClientRect();
           if (rect.top <= 180 && rect.bottom >= 180) {
-            setActiveSection(id === 'certifications' ? '#awards' : `#${id}`);
+            setActiveSection(`#${id}`);
             break;
           }
         }
@@ -75,7 +75,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: isId ? 'TENTANG' : 'ABOUT', href: '#about' },
     { label: isId ? 'KEAHLIAN' : 'SKILLS', href: '#skills' },
     { label: isId ? 'KARYA' : 'ARCHIVE', href: '#projects' },
-    { label: isId ? 'PRESTASI' : 'AWARDS', href: '#awards' },
     { label: isId ? 'ORGANISASI' : 'ORG', href: '#organizations' },
     { label: isId ? 'KONTAK' : 'CONTACT', href: '#contact' },
   ];
@@ -85,8 +84,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: isId ? 'TENTANG' : 'ABOUT', href: '#about' },
     { label: isId ? 'KEAHLIAN' : 'SKILLS', href: '#skills' },
     { label: isId ? 'KARYA' : 'WORKS', href: '#projects' },
-    { label: isId ? 'PRESTASI' : 'AWARDS', href: '#awards' },
-    { label: isId ? 'SERTIFIKASI' : 'CERTIFICATIONS', href: '#certifications' },
     { label: isId ? 'ORGANISASI' : 'ORGANIZATION', href: '#organizations' },
     { label: isId ? 'BUKU TAMU' : 'GUESTBOOK', href: '#guestbook', isGuestbook: true },
     { label: isId ? 'KONTAK' : 'CONTACT', href: '#contact' },

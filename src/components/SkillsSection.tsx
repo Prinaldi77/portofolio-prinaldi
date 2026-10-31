@@ -202,7 +202,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
         {/* Standard Section Header */}
         <SectionHeader
           sectionNumber="03"
-          totalSections="08"
+          totalSections="06"
           title={isId ? 'KEAHLIAN TEKNIS' : 'TECHNICAL SKILLS'}
           className="mb-10 sm:mb-12"
         />

@@ -9,7 +9,7 @@ interface SectionHeaderProps {
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   sectionNumber,
-  totalSections = '08',
+  totalSections = '06',
   title,
   className = '',
 }) => {

@@ -31,7 +31,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const topPills = [
     { symbol: '+', label: 'NEXT.JS & NODE.JS', href: '#skills' },
     { symbol: '#', label: 'SUPABASE & SQLITE', href: '#skills' },
-    { symbol: '*', label: isId ? 'AKADEMIK IPK 3.84' : 'GPA 3.84 UNIKU', href: '#awards' },
+    { symbol: '*', label: isId ? 'AKADEMIK IPK 3.84' : 'GPA 3.84 UNIKU', href: '#about' },
     { symbol: 'o', label: isId ? 'POTRET PROFIL FIG.01' : 'PORTRAIT FIG.01', href: '#about' },
   ];
 
@@ -47,7 +47,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
         {/* Standard Section Header */}
         <SectionHeader
           sectionNumber="02"
-          totalSections="08"
+          totalSections="06"
           title={isId ? 'TENTANG SAYA' : 'ABOUT ME'}
           className="mb-6 sm:mb-8"
         />

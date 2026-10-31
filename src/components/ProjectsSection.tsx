@@ -119,7 +119,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         {/* Standard Section Header */}
         <SectionHeader
           sectionNumber="04"
-          totalSections="08"
+          totalSections="06"
           title={isId ? 'KARYA TERPILIH & ARSIP' : 'SELECTED WORKS & ARCHIVE'}
           className="mb-10 sm:mb-12"
         />

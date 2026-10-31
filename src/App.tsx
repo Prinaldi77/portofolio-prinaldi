@@ -7,8 +7,6 @@ import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
 import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
-import AwardsSection from './components/AwardsSection';
-import CertificationsSection from './components/CertificationsSection';
 import OrganizationsSection from './components/OrganizationsSection';
 import Contact from './components/Contact';
 import GuestbookDrawer from './components/GuestbookDrawer';
@@ -22,8 +20,6 @@ export const App: React.FC = () => {
     profile,
     techStack,
     projects,
-    awards,
-    certifications,
     organizations,
     labels,
     guestbook,
@@ -44,7 +40,7 @@ export const App: React.FC = () => {
         {/* BAGIAN [01] — Layered Wordmark & Floating Cards Hero */}
         <Hero personalInfo={profile} currentLang={lang} />
 
-        {/* Rising Curtain Card Container (BAGIAN [02] s/d [08]) */}
+        {/* Rising Curtain Card Container (BAGIAN [02] s/d [06]) */}
         <div className="relative z-10 bg-white dark:bg-[#050505] rounded-t-[36px] shadow-[0_-20px_50px_rgba(0,0,0,0.45)] border-t border-neutral-200 dark:border-white/15 min-h-screen">
           {/* BAGIAN [02] — Portrait Statement & Field Notes */}
           <AboutSection
@@ -66,25 +62,13 @@ export const App: React.FC = () => {
             currentLang={lang}
           />
 
-          {/* BAGIAN [05] — Prestasi & Penghargaan */}
-          <AwardsSection
-            awards={awards}
-            currentLang={lang}
-          />
-
-          {/* BAGIAN [06] — Sertifikasi & Lisensi */}
-          <CertificationsSection
-            certifications={certifications}
-            currentLang={lang}
-          />
-
-          {/* BAGIAN [07] — Pengalaman Organisasi */}
+          {/* BAGIAN [05] — Pengalaman Organisasi */}
           <OrganizationsSection
             organizations={organizations}
             currentLang={lang}
           />
 
-          {/* BAGIAN [08] — Kontak & Footer */}
+          {/* BAGIAN [06] — Kontak & Footer */}
           <Contact
             personalInfo={profile}
             currentLang={lang}

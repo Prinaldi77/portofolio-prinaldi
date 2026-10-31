@@ -23,8 +23,8 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standard Section Header */}
         <SectionHeader
-          sectionNumber="07"
-          totalSections="08"
+          sectionNumber="05"
+          totalSections="06"
           title={isId ? 'PENGALAMAN ORGANISASI' : 'ORGANIZATIONAL EXPERIENCE'}
           className="mb-10 sm:mb-12"
         />
@@ -60,7 +60,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
               {/* Card Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-white/10">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center font-mono font-black text-xs tracking-wider shrink-0 select-none">
+                  <div className="w-12 h-12 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center px-1 font-mono font-black text-[10px] leading-[1.15] tracking-normal text-center shrink-0 select-none">
                     {org.logoText || 'HIMA'}
                   </div>
                   <div>
@@ -98,9 +98,11 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                             {item.role}
                           </span>
                         </div>
-                        <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400 shrink-0 ml-2">
-                          {item.period}
-                        </span>
+                        {item.period && (
+                          <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400 shrink-0 ml-2">
+                            {item.period}
+                          </span>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -126,9 +128,11 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                               {prog.title}
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
-                            {prog.date}
-                          </span>
+                          {prog.date && (
+                            <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+                              {prog.date}
+                            </span>
+                          )}
                         </div>
 
                         <div className="flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400 pl-7">

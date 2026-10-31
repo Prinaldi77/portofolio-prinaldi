@@ -104,8 +104,8 @@ export const Contact: React.FC<ContactProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standard Section Header */}
         <SectionHeader
-          sectionNumber="08"
-          totalSections="08"
+          sectionNumber="06"
+          totalSections="06"
           title={isId ? 'KONTAK & PENUTUP' : 'CONTACT & FOOTER'}
           className="mb-10 sm:mb-12"
         />
