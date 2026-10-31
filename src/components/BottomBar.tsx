@@ -47,13 +47,13 @@ export const BottomBar: React.FC<BottomBarProps> = ({
   return (
     <aside
       aria-label="Persistent Bottom Bar"
-      className={`fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#050505]/95 backdrop-blur-md border-t border-neutral-200 dark:border-white/15 py-2 px-4 select-none transition-all duration-300 ${
+      className={`fixed bottom-0 left-0 right-0 z-40 bg-paper/95 dark:bg-ink/95 backdrop-blur-md border-t border-neutral-200 dark:border-white/15 py-2 px-4 select-none transition-all duration-300 ${
         isVisible
           ? 'translate-y-0 opacity-100 pointer-events-auto'
           : 'translate-y-full opacity-0 pointer-events-none'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 relative font-mono text-xs">
+      <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 relative font-sans text-[11px]">
         {/* Left: Real Availability Status */}
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />

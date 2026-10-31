@@ -241,7 +241,11 @@ export const enOrganizations: OrganizationItem[] = [
     roles: [
       {
         role: 'Head of Organization Division',
-        period: '',
+        period: '2026 - 2027',
+      },
+      {
+        role: 'Active HIMA TI Board Member',
+        period: '2024 - 2026',
       },
     ],
     programs: [

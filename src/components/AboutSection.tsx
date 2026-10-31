@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Download, GraduationCap, MapPin, Code2 } from 'lucide-react';
 import type { Profile, Language } from '../types/portfolio';
 import SectionHeader from './SectionHeader';
+import SectionLabel from './SectionLabel';
 import PortraitPrint from './PortraitPrint';
 
 interface AboutSectionProps {
@@ -41,14 +42,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
     <section
       id="about"
       aria-label="Tentang Saya"
-      className="py-16 sm:py-24 bg-white dark:bg-[#050505] text-black dark:text-white transition-colors overflow-hidden"
+      className="py-16 sm:py-24 bg-transparent text-black dark:text-white transition-colors overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standard Section Header */}
         <SectionHeader
           sectionNumber="02"
           totalSections="06"
-          title={isId ? 'TENTANG SAYA' : 'ABOUT ME'}
+          title={isId ? 'Tentang Saya' : 'About Me'}
           className="mb-6 sm:mb-8"
         />
 
@@ -59,7 +60,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               <a
                 key={idx}
                 href={pill.href}
-                className={`inline-flex items-center gap-2 px-3.5 min-h-[38px] rounded-full font-mono text-[11px] font-bold uppercase tracking-wider border transition-colors ${
+                className={`inline-flex items-center gap-2 px-3.5 min-h-[38px] rounded-full font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] border transition-colors ${
                   idx === 3
                     ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
                     : 'bg-neutral-100 text-neutral-700 border-neutral-300 dark:bg-[#121215] dark:text-neutral-300 dark:border-white/15 hover:border-black dark:hover:border-white'
@@ -75,9 +76,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
           <a
             href="#skills"
-            className="font-mono text-[11px] font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
+            className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors"
           >
-            {isId ? 'GULIR UNTUK DETAIL //' : 'SCROLL FOR MORE //'}
+            {isId ? 'GULIR UNTUK DETAIL' : 'SCROLL FOR MORE'}
           </a>
         </div>
 
@@ -88,8 +89,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           caption={portraitCaption}
         >
           <div className="flex items-center gap-2.5">
-            <Code2 className="w-3.5 h-3.5 text-amber-400" />
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-amber-400">
+            <Code2 className="w-3.5 h-3.5 text-amber-500" />
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-bone">
               {isId ? 'PENDEKATAN REKAYASA' : 'ENGINEERING PHILOSOPHY'}
             </span>
           </div>
@@ -106,14 +107,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 
           <a
             href="#projects"
-            className="mt-7 inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-white text-black font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-neutral-200 transition-colors"
+            className="mt-7 inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-white text-black font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-neutral-200 transition-colors"
           >
             <span>{isId ? 'LIHAT KARYA' : 'VIEW WORK'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
 
-          <div className="mt-6 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
-            <MapPin className="w-3 h-3 text-amber-400" />
+          <div className="mt-6 inline-flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-400">
+            <MapPin className="w-3 h-3 text-amber-500" />
             <span>{data?.locationCity || 'BANDUNG, ID'}</span>
           </div>
         </PortraitPrint>
@@ -127,9 +128,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 space-y-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal"
           >
-            <span className="block font-mono text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-500">
-              // {isId ? 'CATATAN LAPANGAN' : 'FIELD NOTES'}
-            </span>
+            <SectionLabel>
+              {isId ? 'CATATAN LAPANGAN' : 'FIELD NOTES'}
+            </SectionLabel>
             {paragraphs.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
@@ -145,8 +146,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             {/* Academic Credentials */}
             <div className="p-5 rounded-2xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11] flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 mb-2 text-xs font-mono font-bold text-amber-600 dark:text-amber-500 uppercase">
-                  <GraduationCap className="w-4 h-4" />
+                <div className="flex items-center gap-2 mb-2 text-[11px] font-semibold text-neutral-600 dark:text-bone uppercase tracking-[0.1em]">
+                  <GraduationCap className="w-4 h-4 text-amber-600 dark:text-amber-500" />
                   <span>{academic?.graduationBadge || 'SEMESTER 5'}</span>
                 </div>
                 <div className="font-display font-bold text-base text-black dark:text-white">
@@ -176,7 +177,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-700">
+                  <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-neutral-300 dark:text-neutral-700">
                     CURRICULUM VITAE
                   </span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

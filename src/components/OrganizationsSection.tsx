@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import type { OrganizationItem, Language } from '../types/portfolio';
 import SectionHeader from './SectionHeader';
+import SectionLabel from './SectionLabel';
 
 interface OrganizationsSectionProps {
   organizations?: OrganizationItem[];
@@ -18,23 +19,21 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
     <section
       id="organizations"
       aria-label="Pengalaman Organisasi"
-      className="py-16 sm:py-24 bg-white dark:bg-[#050505] text-black dark:text-white transition-colors"
+      className="py-16 sm:py-24 bg-transparent text-black dark:text-white transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standard Section Header */}
         <SectionHeader
           sectionNumber="05"
           totalSections="06"
-          title={isId ? 'PENGALAMAN ORGANISASI' : 'ORGANIZATIONAL EXPERIENCE'}
+          title={isId ? 'Pengalaman Organisasi' : 'Organizational Experience'}
           className="mb-10 sm:mb-12"
         />
 
         {/* Section Intro */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-16">
           <div>
-            <span className="block font-mono text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-500 mb-2">
-              // {organizations.length} {isId ? 'AFILIASI INSTITUSI' : 'INSTITUTIONAL AFFILIATION'}
-            </span>
+            <SectionLabel className="mb-2">{organizations.length} {isId ? 'afiliasi institusi' : 'institutional affiliations'}</SectionLabel>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black dark:text-white">
               {isId ? 'KEPEMIMPINAN & ORGANISASI' : 'LEADERSHIP & INVOLVEMENT'}
             </h2>
@@ -83,9 +82,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
                 {/* Left Column: Roles / Divisi */}
                 <div className="lg:col-span-5">
-                  <span className="block font-mono text-[11px] font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-4">
-                    // {isId ? 'JABATAN & STRUKTUR' : 'ROLES & DIVISIONS'}
-                  </span>
+                  <SectionLabel className="mb-4">{isId ? 'Jabatan & struktur' : 'Roles & divisions'}</SectionLabel>
                   <div className="space-y-3">
                     {org.roles.map((item, rIdx) => (
                       <div
@@ -110,9 +107,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
 
                 {/* Right Column: Numbered Programs & Committee */}
                 <div className="lg:col-span-7">
-                  <span className="block font-mono text-[11px] font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-4">
-                    // {isId ? 'PROGRAM KERJA & KEPANITIAAN RESMI' : 'KEY WORK PROGRAMS & COMMITTEES'}
-                  </span>
+                  <SectionLabel className="mb-4">{isId ? 'Program kerja & kepanitiaan' : 'Key programs & committees'}</SectionLabel>
                   <div className="space-y-3">
                     {org.programs.map((prog, pIdx) => (
                       <div
@@ -122,7 +117,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
                           <div className="flex items-center gap-2">
                             <span className="font-mono font-bold text-xs text-amber-600 dark:text-amber-500">
-                              [ {prog.number} ]
+                              {prog.number}
                             </span>
                             <span className="font-display font-bold text-sm sm:text-base text-black dark:text-white">
                               {prog.title}

@@ -113,14 +113,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     <section
       id="projects"
       aria-label="Karya Pilihan"
-      className="py-16 sm:py-24 bg-white dark:bg-[#050505] text-black dark:text-white transition-colors"
+      className="py-16 sm:py-24 bg-transparent text-black dark:text-white transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standard Section Header */}
         <SectionHeader
           sectionNumber="04"
           totalSections="06"
-          title={isId ? 'KARYA TERPILIH & ARSIP' : 'SELECTED WORKS & ARCHIVE'}
+          title={isId ? 'Karya Terpilih & Arsip' : 'Selected Works & Archive'}
           className="mb-10 sm:mb-12"
         />
 
@@ -150,7 +150,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                   <span className="absolute bottom-2.5 left-3 right-3 font-mono text-[10px] font-bold text-neutral-200 truncate">
-                    // {slot.title}
+                    {slot.title}
                   </span>
                 </a>
               ))}
@@ -208,9 +208,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
             {/* Center Focal Point: Title + Interactive Search Pill Bar + Sliding Filter Pills */}
             <div className="lg:col-span-6 text-center flex flex-col items-center justify-center z-10 px-2">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-amber-400 mb-2">
-                // {projects.length} {isId ? 'SISTEM TERDOKUMENTASI' : 'DOCUMENTED SYSTEMS'}
-              </span>
+              <span className="inline-flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-300 mb-2"><span aria-hidden="true" className="h-2.5 w-0.5 shrink-0 rounded-full bg-amber-500" />{projects.length} {isId ? 'sistem terdokumentasi' : 'documented systems'}</span>
 
               <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-[1.08]">
                 {isId ? 'Eksplorasi Karya &' : 'Your Next System'}
@@ -254,7 +252,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 )}
                 <a
                   href="#project-list-anchor"
-                  className="px-4 sm:px-5 min-h-[38px] rounded-full bg-white text-black font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-center shrink-0 hover:bg-neutral-200 transition-colors"
+                  className="px-4 sm:px-5 min-h-[38px] rounded-full bg-white text-black font-sans text-[11px] font-semibold uppercase tracking-[0.08em] flex items-center justify-center shrink-0 hover:bg-neutral-200 transition-colors"
                 >
                   {isId ? 'LIHAT' : 'VIEW'} ({filteredProjects.length})
                 </a>
@@ -275,7 +273,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveFilter(opt.id)}
-                      className={`relative px-3.5 min-h-[36px] rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                      className={`relative px-3.5 min-h-[36px] rounded-full font-sans text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                         isActive ? 'text-black' : 'text-neutral-300 hover:text-white'
                       }`}
                     >
@@ -353,7 +351,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <button
                 type="button"
                 onClick={handleResetFilter}
-                className="mt-6 inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-black text-white dark:bg-white dark:text-black font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+                className="mt-6 inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-black text-white dark:bg-white dark:text-black font-sans text-[11px] font-semibold uppercase tracking-[0.08em] cursor-pointer"
               >
                 <span>{isId ? 'RESET PENCARIAN & FILTER' : 'RESET SEARCH & FILTER'}</span>
               </button>
@@ -391,13 +389,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                               <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
                               <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
                             </div>
-                            <span className="font-mono text-[10px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">
+                            <span className="font-sans text-[10px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.12em]">
                               {project.category}
                             </span>
                           </div>
 
                           {/* Mockup Preview Image */}
-                          <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-white dark:bg-[#050505] border border-neutral-200 dark:border-white/10">
+                          <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-paper dark:bg-ink border border-neutral-200 dark:border-white/10">
                             <img
                               src={project.imageUrl}
                               alt={project.imageAlt ?? project.title}
@@ -418,8 +416,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         <div>
                           {/* Monospace Tag (Zero em-dash per R-02) */}
                           <div className="flex items-center gap-2 mb-3">
-                            <span className="px-3 py-1 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] font-mono text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                              [ {formattedIndex} ] // {project.category}
+                            <span className="px-3 py-1 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] font-sans text-[10.5px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-[0.08em]">
+                              [ {formattedIndex} ] · {project.category}
                             </span>
                           </div>
 
@@ -451,9 +449,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
                           {/* Tech Stack joined with dots */}
                           <div className="mt-5 pt-4 border-t border-neutral-200 dark:border-white/10">
-                            <span className="block text-[10px] font-mono font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest mb-1.5">
-                              // {isId ? 'ARSITEKTUR TEKNOLOGI' : 'TECH STACK'}
-                            </span>
+                            <span className="flex items-center gap-2 text-[10px] font-sans font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.12em] mb-1.5"><span aria-hidden="true" className="h-2 w-0.5 shrink-0 rounded-full bg-amber-600 dark:bg-amber-500" />{isId ? 'Arsitektur teknologi' : 'Tech stack'}</span>
                             <p className="font-mono text-xs font-semibold text-neutral-800 dark:text-neutral-200">
                               {techString}
                             </p>
@@ -467,7 +463,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                               href={project.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black font-mono text-xs font-bold uppercase hover:opacity-90 transition-opacity"
+                              className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] hover:opacity-90 transition-opacity"
                             >
                               <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                 <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -481,7 +477,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                               href={project.demoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] text-black dark:text-white font-mono text-xs font-semibold uppercase hover:border-black dark:hover:border-white transition-colors"
+                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] text-black dark:text-white font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:border-black dark:hover:border-white transition-colors"
                             >
                               <span>{isId ? 'Lihat Demo' : 'Live Demo'}</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -493,7 +489,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                               href={project.caseStudyUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] text-black dark:text-white font-mono text-xs font-semibold uppercase hover:border-black dark:hover:border-white transition-colors"
+                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] text-black dark:text-white font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:border-black dark:hover:border-white transition-colors"
                             >
                               <span>{isId ? 'Dokumentasi Proyek' : 'Project Docs'}</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />

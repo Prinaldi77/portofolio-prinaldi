@@ -11,8 +11,18 @@ export default {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
         display: ['"Space Grotesk"', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       colors: {
+        ink: '#0B0A09',
+        paper: '#F7F5F0',
+        bone: '#D8D2C6',
+        figma: '#FF5A1F',
+        amber: {
+          400: '#FF7A45',
+          500: '#FF5A1F',
+          600: '#C2410C',
+        },
         obsidian: '#050505',
         charcoal: '#0F0F11',
         graphite: '#17171A',
@@ -21,8 +31,8 @@ export default {
         border: '#E4E4E7',
         muted: '#6B6B6B',
         accent: {
-          DEFAULT: '#D97706',
-          light: '#F59E0B',
+          DEFAULT: '#FF5A1F',
+          light: '#FF7A45',
         },
         primary: {
           DEFAULT: '#610000',

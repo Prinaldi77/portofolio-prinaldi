@@ -90,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 dark:bg-[#050505]/90 backdrop-blur-md border-b border-neutral-200 dark:border-white/10 transition-colors">
+    <header className="sticky top-0 z-50 bg-paper/90 dark:bg-ink/90 backdrop-blur-md border-b border-neutral-200 dark:border-white/10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Left: Circular Logo Badge & Identity */}
@@ -117,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="block font-display font-black text-sm tracking-tight text-black dark:text-white uppercase">
                 PRINALDI
               </span>
-              <span className="block font-mono text-[10px] text-neutral-600 dark:text-neutral-400 uppercase tracking-widest">
+              <span className="block font-sans text-[9.5px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.14em]">
                 SOFTWARE ENG.
               </span>
             </div>
@@ -135,7 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={link.href}
                   href={link.href}
                   onClick={() => setActiveSection(link.href)}
-                  className={`relative px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold tracking-wider uppercase transition-colors select-none ${
+                  className={`relative px-3.5 py-1.5 rounded-full font-sans text-[11px] font-semibold tracking-[0.08em] uppercase transition-colors select-none ${
                     isActive
                       ? 'text-white dark:text-black'
                       : 'text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white'
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onOpenGuestbook}
                 aria-label="Open Guestbook Drawer"
-                className="hidden xl:inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] font-mono text-[11px] font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 hover:border-black dark:hover:border-white transition-colors select-none"
+                className="hidden xl:inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-800 dark:text-neutral-200 hover:border-black dark:hover:border-white transition-colors select-none"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>{isId ? 'Buku Tamu' : 'Guestbook'}</span>
@@ -218,7 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-full text-xs font-mono font-bold uppercase text-white bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors select-none"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-full text-xs font-sans font-semibold uppercase tracking-[0.04em] text-white bg-black dark:bg-white dark:text-black hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors select-none"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>CV</span>
@@ -228,7 +228,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 text-black dark:text-white bg-white dark:bg-[#121215] font-mono text-xs font-bold uppercase"
+              className="lg:hidden inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 text-black dark:text-white bg-white dark:bg-[#121215] font-sans text-xs font-semibold uppercase tracking-[0.04em]"
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
             >
@@ -241,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer Menu */}
       {isOpen && (
-        <div className="lg:hidden border-t border-neutral-200 dark:border-white/10 bg-white dark:bg-[#050505] transition-colors">
+        <div className="lg:hidden border-t border-neutral-200 dark:border-white/10 bg-paper dark:bg-ink transition-colors">
           <div className="px-5 py-5 space-y-2">
             {mobileNavLinks.map((link) => (
               <a
@@ -256,10 +256,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setActiveSection(link.href);
                   }
                 }}
-                className="flex items-center justify-between px-4 min-h-[44px] rounded-xl font-mono text-xs font-bold uppercase text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-[#121215] transition-colors"
+                className="flex items-center justify-between px-4 min-h-[44px] rounded-xl font-sans text-xs font-semibold uppercase tracking-[0.04em] text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-[#121215] transition-colors"
               >
                 <span>{link.label}</span>
-                <span className="text-neutral-500 dark:text-neutral-400 text-[10px]">//</span>
+                <span className="text-neutral-400 dark:text-neutral-500 text-[10px]">·</span>
               </a>
             ))}
             <div className="pt-4 border-t border-neutral-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
@@ -267,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-black text-white dark:bg-white dark:text-black font-mono text-xs font-bold uppercase"
+                className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-black text-white dark:bg-white dark:text-black font-sans text-xs font-semibold uppercase tracking-[0.04em]"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>{isId ? 'Unduh CV (PDF)' : 'Download CV (PDF)'}</span>
@@ -279,7 +279,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setIsOpen(false);
                     onOpenGuestbook();
                   }}
-                  className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 font-mono text-xs font-semibold text-neutral-800 dark:text-neutral-200"
+                  className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 font-sans text-xs font-semibold text-neutral-800 dark:text-neutral-200"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>{isId ? 'Buku Tamu' : 'Guestbook'}</span>

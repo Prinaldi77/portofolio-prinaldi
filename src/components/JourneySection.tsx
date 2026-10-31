@@ -25,7 +25,7 @@ export const JourneySection: React.FC<JourneySectionProps> = ({
   const items = journey || experiences || [];
   const isId = currentLang === 'id';
 
-  const defaultBadge = isId ? '03 // TONGGAK' : '03 // MILESTONES';
+  const defaultBadge = isId ? '03 · TONGGAK' : '03 · MILESTONES';
   const defaultTitle = isId ? 'PERJALANAN SAYA' : 'MY JOURNEY';
   const defaultDescription = isId
     ? 'Tonggak pertumbuhan: Dari lab universitas hingga lingkungan produksi profesional.'
@@ -43,7 +43,7 @@ export const JourneySection: React.FC<JourneySectionProps> = ({
   };
 
   return (
-    <section id="journey" className="py-20 sm:py-28 bg-white dark:bg-neutral-950 text-black dark:text-white border-b-2 border-black dark:border-neutral-800 relative overflow-hidden scroll-mt-16 transition-colors">
+    <section id="journey" className="py-20 sm:py-28 bg-paper dark:bg-ink text-black dark:text-white border-b-2 border-black dark:border-neutral-800 relative overflow-hidden scroll-mt-16 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* 1. Judul "MY JOURNEY" di Tengah Atas dengan Subheadline Minimalis */}
         <div className="text-center mb-16 sm:mb-24">

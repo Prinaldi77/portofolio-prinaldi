@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { TechStack, Language } from '../types/portfolio';
 import SectionHeader from './SectionHeader';
+import SectionLabel from './SectionLabel';
 
 interface SkillsSectionProps {
   categories?: TechStack[];
@@ -173,11 +174,11 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
 
   const domainTabs = [
     { id: 'ALL', label: isId ? 'SEMUA (05)' : 'ALL (05)' },
-    { id: '01', label: '01 // FRONTEND' },
-    { id: '02', label: '02 // MOBILE' },
-    { id: '03', label: '03 // BACKEND & DB' },
-    { id: '04', label: '04 // IOT' },
-    { id: '05', label: '05 // TOOLS' },
+    { id: '01', label: '01 · FRONTEND' },
+    { id: '02', label: '02 · MOBILE' },
+    { id: '03', label: '03 · BACKEND & DB' },
+    { id: '04', label: '04 · IOT' },
+    { id: '05', label: '05 · TOOLS' },
   ];
 
   const getCardStyle = (cardId: string) => {
@@ -196,23 +197,21 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
     <section
       id="skills"
       aria-label="Keahlian Teknis"
-      className="py-16 sm:py-24 bg-white dark:bg-[#050505] text-black dark:text-white transition-colors"
+      className="py-16 sm:py-24 bg-transparent text-black dark:text-white transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standard Section Header */}
         <SectionHeader
           sectionNumber="03"
           totalSections="06"
-          title={isId ? 'KEAHLIAN TEKNIS' : 'TECHNICAL SKILLS'}
+          title={isId ? 'Keahlian Teknis' : 'Technical Skills'}
           className="mb-10 sm:mb-12"
         />
 
         {/* Section Intro Heading + Interactive Domain Focus Switcher */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="block font-mono text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-500 mb-2">
-              // 05 {isId ? 'BIDANG SPESIALISASI' : 'SPECIALIZATION DOMAINS'}
-            </span>
+            <SectionLabel className="mb-2">{isId ? '05 · Bidang Spesialisasi' : '05 · Specialization Domains'}</SectionLabel>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black dark:text-white">
               {isId ? 'KOMPETENSI & TEKNOLOGI' : 'COMPETENCIES & STACK'}
             </h2>
@@ -237,7 +236,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                   type="button"
                   onClick={() => setFocusedDomain(tab.id)}
                   aria-pressed={isActive}
-                  className={`relative px-3 min-h-[36px] rounded-full font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`relative px-3 min-h-[36px] rounded-full font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                     isActive
                       ? 'text-white dark:text-black'
                       : 'text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white'
@@ -273,9 +272,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                 <h3 className="font-display font-bold text-base sm:text-lg text-black dark:text-white">
                   {frontendCard.category}
                 </h3>
-                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">
-                  // 01
-                </span>
+                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">01</span>
               </div>
 
               <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
@@ -311,9 +308,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                 <h3 className="font-display font-bold text-base sm:text-lg text-black dark:text-white">
                   {mobileCard.category}
                 </h3>
-                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">
-                  // 02
-                </span>
+                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">02</span>
               </div>
 
               <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
@@ -349,9 +344,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                 <h3 className="font-display font-bold text-base sm:text-lg text-black dark:text-white">
                   {backendCard.category}
                 </h3>
-                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">
-                  // 03
-                </span>
+                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">03</span>
               </div>
 
               <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
@@ -387,9 +380,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                 <h3 className="font-display font-bold text-base sm:text-lg text-black dark:text-white">
                   {iotCard.category}
                 </h3>
-                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">
-                  // 04
-                </span>
+                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">04</span>
               </div>
 
               <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
@@ -425,9 +416,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                 <h3 className="font-display font-bold text-base sm:text-lg text-black dark:text-white">
                   {toolsCard.category}
                 </h3>
-                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">
-                  // 05
-                </span>
+                <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500">05</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">

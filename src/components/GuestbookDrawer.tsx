@@ -73,6 +73,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
   const [loadError, setLoadError] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedbackSuccess, setFeedbackSuccess] = useState(false);
+  const [feedbackError, setFeedbackError] = useState('');
 
   // Close drawer on Escape key (R-26, R-32)
   useEffect(() => {
@@ -247,6 +248,8 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
     if (!inputMessage.trim()) return;
 
     setIsSubmitting(true);
+    setFeedbackError('');
+    setFeedbackSuccess(false);
 
     const now = new Date();
     const formattedDate = `${now.getDate()} ${now.toLocaleString('default', {
@@ -268,7 +271,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
 
     if (isSupabaseConfigured) {
       try {
-        await supabase.from('guestbook_entries').insert([
+        const { error } = await supabase.from('guestbook_entries').insert([
           {
             name: newEntry.name,
             handle: newEntry.handle,
@@ -277,12 +280,19 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
             created_at: new Date().toISOString(),
           },
         ]);
+        if (error) throw error;
         await fetchEntries();
       } catch {
-        setEntries([newEntry, ...entries]);
+        setFeedbackError(
+          isId
+            ? 'Catatan gagal disimpan ke server. Coba lagi sebentar lagi.'
+            : 'Could not save your note to the server. Please try again.'
+        );
+        setIsSubmitting(false);
+        return;
       }
     } else {
-      setEntries([newEntry, ...entries]);
+      setEntries((prev) => [newEntry, ...prev]);
     }
 
     setInputMessage('');
@@ -313,7 +323,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
 
       {/* Slide-out Panel */}
       <div
-        className={`fixed inset-y-0 right-0 w-full max-w-md bg-white dark:bg-[#050505] border-l border-neutral-200 dark:border-white/15 shadow-2xl flex flex-col justify-between transform transition-transform duration-300 ease-out z-10 ${
+        className={`fixed inset-y-0 right-0 w-full max-w-md bg-paper dark:bg-ink border-l border-neutral-200 dark:border-white/15 shadow-2xl flex flex-col justify-between transform transition-transform duration-300 ease-out z-10 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -330,8 +340,8 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
               >
                 {isId ? 'BUKU TAMU' : 'GUESTBOOK'}
               </h2>
-              <span className="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
-                // {entries.length} {isId ? 'catatan tercatat' : 'recorded notes'}
+              <span className="font-sans text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
+                {entries.length} {isId ? 'catatan tercatat' : 'recorded notes'}
               </span>
             </div>
           </div>
@@ -351,7 +361,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
         <div className="p-4 bg-neutral-100/70 dark:bg-[#0F0F11]/80 border-b border-neutral-200 dark:border-white/10 shrink-0">
           {!currentUser ? (
             <div>
-              <p className="text-[11px] font-mono font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider mb-2.5">
+              <p className="text-[11px] font-sans font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-[0.1em] mb-2.5">
                 {isId ? 'Masuk untuk menulis pesan di buku tamu:' : 'Sign in to sign the guestbook:'}
               </p>
               <button
@@ -399,7 +409,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
               <button
                 type="button"
                 onClick={fetchEntries}
-                className="px-4 py-2 rounded-full bg-black text-white dark:bg-white dark:text-black font-mono text-xs font-bold uppercase cursor-pointer"
+                className="px-4 py-2 rounded-full bg-black text-white dark:bg-white dark:text-black font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] cursor-pointer"
               >
                 {isId ? 'Coba Lagi' : 'Retry'}
               </button>
@@ -459,11 +469,21 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
         </div>
 
         {/* Footer Form */}
-        <div className="p-4 border-t border-neutral-200 dark:border-white/15 bg-white dark:bg-[#050505] shrink-0 space-y-2">
+        <div className="p-4 border-t border-neutral-200 dark:border-white/15 bg-paper dark:bg-ink shrink-0 space-y-2">
           {feedbackSuccess && (
             <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-500/50 text-emerald-800 dark:text-emerald-300 text-xs font-mono font-bold flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>{isId ? 'Pesan berhasil ditambahkan!' : 'Note posted!'}</span>
+            </div>
+          )}
+
+          {feedbackError && (
+            <div
+              role="alert"
+              className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-500/50 text-rose-700 dark:text-rose-300 text-xs font-mono font-bold flex items-center gap-2"
+            >
+              <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+              <span>{feedbackError}</span>
             </div>
           )}
 

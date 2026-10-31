@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Language } from './types/portfolio';
 import { localizedPortfolioData } from './data/portfolioData';
+import { supabase, isSupabaseConfigured } from './lib/supabase';
 import Navbar from './components/Navbar';
 import BottomBar from './components/BottomBar';
 import Hero from './components/Hero';
@@ -14,6 +15,7 @@ import GuestbookDrawer from './components/GuestbookDrawer';
 export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>('id');
   const [isGuestbookOpen, setIsGuestbookOpen] = useState(false);
+  const [signatureCount, setSignatureCount] = useState(0);
 
   const currentData = localizedPortfolioData[lang];
   const {
@@ -25,8 +27,27 @@ export const App: React.FC = () => {
     guestbook,
   } = currentData;
 
+  // Keep the bottom-bar count in sync with the server after the drawer closes
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let active = true;
+
+    void supabase
+      .from('guestbook_entries')
+      .select('*', { count: 'exact', head: true })
+      .then(({ count, error }) => {
+        if (active && !error && typeof count === 'number') {
+          setSignatureCount(count);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isGuestbookOpen]);
+
   return (
-    <div className="bg-white dark:bg-[#050505] text-black dark:text-white font-sans antialiased selection:bg-amber-500 selection:text-black transition-colors duration-200">
+    <div className="bg-paper dark:bg-ink canvas-grid text-black dark:text-white font-sans antialiased selection:bg-amber-500 selection:text-black transition-colors duration-200">
       {/* 1. Floating Pill Sticky Navbar */}
       <Navbar
         currentLang={lang}
@@ -41,7 +62,7 @@ export const App: React.FC = () => {
         <Hero personalInfo={profile} currentLang={lang} />
 
         {/* Rising Curtain Card Container (BAGIAN [02] s/d [06]) */}
-        <div className="relative z-10 bg-white dark:bg-[#050505] rounded-t-[36px] shadow-[0_-20px_50px_rgba(0,0,0,0.45)] border-t border-neutral-200 dark:border-white/15 min-h-screen">
+        <div className="relative z-10 bg-paper dark:bg-ink canvas-grid rounded-t-[36px] shadow-[0_-18px_44px_rgba(20,18,16,0.12)] dark:shadow-[0_-20px_50px_rgba(0,0,0,0.45)] border-t border-neutral-200 dark:border-white/15 min-h-screen">
           {/* BAGIAN [02] — Portrait Statement & Field Notes */}
           <AboutSection
             personalInfo={profile}
@@ -79,7 +100,7 @@ export const App: React.FC = () => {
       {/* Persistent Bottom Status Bar */}
       <BottomBar
         location={profile.locationCity}
-        signatureCount={guestbook.entries.length}
+        signatureCount={signatureCount}
         currentLang={lang}
         onOpenGuestbook={() => setIsGuestbookOpen(true)}
       />

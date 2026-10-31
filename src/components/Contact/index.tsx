@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { Profile, Language } from '../../types/portfolio';
 import SectionHeader from '../SectionHeader';
+import SectionLabel from '../SectionLabel';
 
 interface ContactProps {
   personalInfo?: Profile;
@@ -31,7 +32,6 @@ export const Contact: React.FC<ContactProps> = ({
   const email = data?.email || 'muhamadprinaldi123@gmail.com';
   const github = data?.socials?.github || 'https://github.com/Prinaldi77';
   const instagram = data?.socials?.instagram || 'https://www.instagram.com/prnldiiii/';
-  const linkedin = data?.socials?.linkedin || 'https://linkedin.com';
   const location = data?.locationCity || 'BANDUNG, ID';
 
   const [copied, setCopied] = useState(false);
@@ -99,23 +99,21 @@ export const Contact: React.FC<ContactProps> = ({
     <section
       id="contact"
       aria-label="Kontak dan Footer"
-      className="pt-16 sm:pt-24 pb-28 bg-white dark:bg-[#050505] text-black dark:text-white transition-colors"
+      className="pt-16 sm:pt-24 pb-28 bg-transparent text-black dark:text-white transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standard Section Header */}
         <SectionHeader
           sectionNumber="06"
           totalSections="06"
-          title={isId ? 'KONTAK & PENUTUP' : 'CONTACT & FOOTER'}
+          title={isId ? 'Kontak & Penutup' : 'Contact & Footer'}
           className="mb-10 sm:mb-12"
         />
 
         {/* 1. Top: 2 Columns (Inquiries Heading & Availability Status) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 pb-12 sm:pb-16 border-b border-neutral-200 dark:border-white/10">
           <div className="lg:col-span-7">
-            <span className="block font-mono text-xs font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-3">
-              // INQUIRIES & COLLABORATION
-            </span>
+            <SectionLabel className="mb-3">Inquiries &amp; collaboration</SectionLabel>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black dark:text-white leading-[1.1]">
               {isId
                 ? 'MARI BERKOLABORASI & BANGUN SISTEM DIGITAL BERKUALITAS.'
@@ -124,13 +122,11 @@ export const Contact: React.FC<ContactProps> = ({
           </div>
 
           <div className="lg:col-span-5 flex flex-col justify-end">
-            <span className="block font-mono text-[11px] font-bold text-neutral-600 dark:text-neutral-400 uppercase tracking-widest mb-2">
-              // {isId ? 'KETERSEDIAAN KOLABORASI' : 'COLLABORATION STATUS'}
-            </span>
+            <SectionLabel className="mb-2">{isId ? 'Ketersediaan kolaborasi' : 'Collaboration status'}</SectionLabel>
             <div className="p-5 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11]">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                <span className="font-mono text-xs font-bold uppercase text-black dark:text-white">
+                <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-black dark:text-white">
                   {isId ? 'TERSEDIA UNTUK KARYA & PROYEK' : 'AVAILABLE FOR PROJECTS'}
                 </span>
               </div>
@@ -145,9 +141,7 @@ export const Contact: React.FC<ContactProps> = ({
 
         {/* 2. Middle: Direct Email Banner */}
         <div className="py-12 sm:py-16 border-b border-neutral-200 dark:border-white/10">
-          <span className="block font-mono text-xs font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-4">
-            // {isId ? 'KIRIM SUREL LANGSUNG' : 'DIRECT EMAIL INQUIRY'}
-          </span>
+          <SectionLabel className="mb-4">{isId ? 'Kirim surel langsung' : 'Direct email inquiry'}</SectionLabel>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-6 sm:p-8 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11]">
             <div className="flex items-center gap-4">
@@ -155,7 +149,7 @@ export const Contact: React.FC<ContactProps> = ({
                 <Mail className="w-5 h-5" />
               </div>
               <div>
-                <span className="block font-mono text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase">
+                <span className="block font-sans text-[10.5px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.1em]">
                   {isId ? 'ALAMAT SUREL PRIBADI' : 'PRIMARY INBOX'}
                 </span>
                 <a
@@ -171,7 +165,7 @@ export const Contact: React.FC<ContactProps> = ({
               type="button"
               onClick={handleCopyEmail}
               aria-label="Salin Alamat Email"
-              className="inline-flex items-center justify-center gap-2 px-6 min-h-[44px] rounded-full border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity select-none self-start lg:self-auto cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 min-h-[44px] rounded-full border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:opacity-90 transition-opacity select-none self-start lg:self-auto cursor-pointer"
             >
               {copied ? (
                 <>
@@ -192,9 +186,7 @@ export const Contact: React.FC<ContactProps> = ({
         <div className="py-12 sm:py-16 border-b border-neutral-200 dark:border-white/10">
           <div className="max-w-2xl mx-auto">
             <div className="text-center mb-8">
-              <span className="font-mono text-xs font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest">
-                // {isId ? 'KIRIM PESAN SINGKAT' : 'DIRECT MESSAGE FORM'}
-              </span>
+              <SectionLabel>{isId ? 'Kirim pesan singkat' : 'Direct message form'}</SectionLabel>
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-black dark:text-white mt-1">
                 {isId ? 'Formulir Kontak Terhubung' : 'Connected Inquiry Form'}
               </h3>
@@ -218,7 +210,7 @@ export const Contact: React.FC<ContactProps> = ({
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-5 px-6 min-h-[44px] rounded-full border border-black dark:border-white bg-black text-white dark:bg-white dark:text-black font-mono text-xs font-bold uppercase cursor-pointer"
+                  className="mt-5 px-6 min-h-[44px] rounded-full border border-black dark:border-white bg-black text-white dark:bg-white dark:text-black font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] cursor-pointer"
                 >
                   {isId ? 'Kirim Pesan Lain' : 'Send Another Message'}
                 </button>
@@ -229,7 +221,7 @@ export const Contact: React.FC<ContactProps> = ({
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-xs font-bold uppercase text-neutral-700 dark:text-neutral-300 mb-1.5"
+                      className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-neutral-700 dark:text-neutral-300 mb-1.5"
                     >
                       {isId ? 'Nama Lengkap' : 'Your Name'}
                     </label>
@@ -246,7 +238,7 @@ export const Contact: React.FC<ContactProps> = ({
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-xs font-bold uppercase text-neutral-700 dark:text-neutral-300 mb-1.5"
+                      className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-neutral-700 dark:text-neutral-300 mb-1.5"
                     >
                       {isId ? 'Alamat Email' : 'Email Address'}
                     </label>
@@ -265,7 +257,7 @@ export const Contact: React.FC<ContactProps> = ({
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-xs font-bold uppercase text-neutral-700 dark:text-neutral-300 mb-1.5"
+                    className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-neutral-700 dark:text-neutral-300 mb-1.5"
                   >
                     {isId ? 'Pesan atau Pertanyaan' : 'Message or Proposal'}
                   </label>
@@ -297,7 +289,7 @@ export const Contact: React.FC<ContactProps> = ({
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full min-h-[48px] rounded-full border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50 select-none cursor-pointer"
+                  className="w-full min-h-[48px] rounded-full border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50 select-none cursor-pointer"
                 >
                   {isLoading ? (
                     <span>{isId ? 'SEDANG MENGIRIM PESAN...' : 'SENDING MESSAGE...'}</span>
@@ -316,9 +308,9 @@ export const Contact: React.FC<ContactProps> = ({
         {/* 4. Bottom: 4-Column Archive Footer */}
         <div className="pt-12 sm:pt-16 pb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 font-mono text-xs">
           <div>
-            <span className="block font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-3">
-              // REPOSITORI
-            </span>
+            <div className="mb-3">
+              <SectionLabel>Repositori</SectionLabel>
+            </div>
             <a
               href={github}
               target="_blank"
@@ -334,27 +326,25 @@ export const Contact: React.FC<ContactProps> = ({
           </div>
 
           <div>
-            <span className="block font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-3">
-              // {isId ? 'JEJARING PROFESIONAL' : 'PROFESSIONAL NETWORK'}
-            </span>
+            <div className="mb-3">
+              <SectionLabel>{isId ? 'Saluran langsung' : 'Direct channel'}</SectionLabel>
+            </div>
             <a
-              href={linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-bold text-black dark:text-white hover:underline underline-offset-4"
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-1.5 font-bold text-black dark:text-white hover:underline underline-offset-4 break-all"
             >
-              <span>LinkedIn Profile</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <span>Email: {email}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </a>
             <p className="text-[11px] text-neutral-600 dark:text-neutral-400 mt-1.5 leading-relaxed">
-              {isId ? 'Koneksi karier dan riwayat profesional.' : 'Professional networking and experience log.'}
+              {isId ? 'Kontak langsung untuk rekrutmen dan kolaborasi.' : 'Direct contact for hiring and collaboration.'}
             </p>
           </div>
 
           <div>
-            <span className="block font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-3">
-              // {isId ? 'DOKUMENTASI VISUAL' : 'VISUAL ARCHIVE'}
-            </span>
+            <div className="mb-3">
+              <SectionLabel>{isId ? 'Dokumentasi visual' : 'Visual archive'}</SectionLabel>
+            </div>
             <a
               href={instagram}
               target="_blank"
@@ -370,9 +360,9 @@ export const Contact: React.FC<ContactProps> = ({
           </div>
 
           <div>
-            <span className="block font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest mb-3">
-              // {isId ? 'DOMISILI & BASIS' : 'LOCATION & BASE'}
-            </span>
+            <div className="mb-3">
+              <SectionLabel>{isId ? 'Domisili & basis' : 'Location & base'}</SectionLabel>
+            </div>
             <div className="flex items-center gap-1.5 font-bold text-black dark:text-white">
               <MapPin className="w-3.5 h-3.5" />
               <span>{location}</span>
@@ -390,7 +380,7 @@ export const Contact: React.FC<ContactProps> = ({
             © 2026 MUHAMAD PRINALDI. {isId ? 'SELURUH HAK CIPTA DILINDUNGI.' : 'ALL RIGHTS RESERVED.'}
           </p>
           <span className="uppercase tracking-wider">
-            OBSIDIAN EDITORIAL SHOWCASE // 2026
+            OBSIDIAN EDITORIAL SHOWCASE · 2026
           </span>
         </div>
       </div>

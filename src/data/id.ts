@@ -241,7 +241,11 @@ export const idOrganizations: OrganizationItem[] = [
     roles: [
       {
         role: 'Kepala Divisi Organisasi',
-        period: '',
+        period: '2026 - 2027',
+      },
+      {
+        role: 'Pengurus Aktif HIMA TI',
+        period: '2024 - 2026',
       },
     ],
     programs: [

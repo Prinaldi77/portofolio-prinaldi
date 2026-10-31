@@ -11,22 +11,32 @@
     color-scheme: dark;
   }
   body {
-    background-color: #FFFFFF;
-    color: #0A0A0A;
+    background-color: #F7F5F0;
+    color: #141210;
     line-height: 1.63;
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     margin: 0;
     overflow-x: hidden;
   }
   html.dark body {
-    background-color: #050505;
-    color: #FAFAFA;
+    background-color: #0B0A09;
+    color: #F4F1EA;
   }
 
   /* High-contrast keyboard focus indicator for both themes (R-32) */
   *:focus-visible {
-    outline: 2px solid #D97706;
+    outline: 2px solid #FF5A1F;
     outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .canvas-grid {
+    background-image: radial-gradient(rgba(20, 18, 16, 0.1) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  html.dark .canvas-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   }
 }
 

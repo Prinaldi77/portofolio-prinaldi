@@ -22,7 +22,7 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
     <section
       id="home"
       aria-label="Hero Section"
-      className="relative lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] min-h-[540px] max-h-[920px] z-0 overflow-hidden bg-white dark:bg-[#050505] text-black dark:text-white flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-4 sm:py-6 max-w-7xl mx-auto transition-colors"
+      className="relative lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] min-h-[540px] max-h-[920px] z-0 overflow-hidden bg-transparent text-black dark:text-white flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-4 sm:py-6 max-w-7xl mx-auto transition-colors"
     >
       <ParticleField />
 
@@ -69,13 +69,13 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
               {isId ? 'Teknik Informatika UNIKU' : 'Informatics Engineering UNIKU'}
             </p>
             <p className="text-neutral-600 dark:text-neutral-400 font-mono text-[11px]">
-              {isId ? 'Semester 5 // IPK 3.84 / 4.00' : '5th Semester // GPA 3.84 / 4.00'}
+              {isId ? 'Semester 5 · IPK 3.84 / 4.00' : '5th Semester · GPA 3.84 / 4.00'}
             </p>
           </div>
 
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 px-4 min-h-[38px] rounded-full bg-black text-white dark:bg-white dark:text-black font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors select-none shrink-0"
+            className="inline-flex items-center gap-2 px-4 min-h-[38px] rounded-full bg-black text-white dark:bg-white dark:text-black font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors select-none shrink-0"
           >
             <span>{isId ? 'JELAJAHI KARYA' : 'EXPLORE WORKS'}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -106,16 +106,16 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
         >
           {/* Left 7 Cols: Identity & Key Engineering Credentials */}
           <div className="lg:col-span-7 flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] font-mono text-[11px] font-bold text-black dark:text-white uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] font-sans text-[11px] font-semibold text-black dark:text-white uppercase tracking-[0.08em]">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>{name}</span>
             </span>
 
-            <span className="px-3.5 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+            <span className="px-3.5 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 font-sans text-[11px] font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.08em]">
               {isId ? '4 SISTEM TERDOKUMENTASI' : '4 DOCUMENTED SYSTEMS'}
             </span>
 
-            <span className="px-3.5 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+            <span className="px-3.5 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 font-sans text-[11px] font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.08em]">
               HIMA TI UNIKU
             </span>
           </div>
@@ -123,8 +123,9 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
           {/* Right 5 Cols: Editorial Statement on Left + (Scroll) on Right */}
           <div className="lg:col-span-5 flex flex-row items-end justify-between gap-4">
             <div className="max-w-[310px] sm:max-w-[350px]">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-amber-500 mb-1">
-                // {role.toUpperCase()}
+              <p className="flex items-center gap-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.12em] text-neutral-600 dark:text-bone mb-1">
+                <span aria-hidden="true" className="h-2.5 w-0.5 shrink-0 rounded-full bg-amber-600 dark:bg-amber-500" />
+                {role}
               </p>
               <h2 className="font-display font-bold text-base sm:text-lg lg:text-[22px] text-black dark:text-white leading-[1.2] tracking-tight">
                 {isId
@@ -144,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
         </motion.div>
       </div>
 
-      {/* 3. Bottom Strip: Domain Pills + // 01 Index (Matching 00:01-00:04 in Video) */}
+      {/* 3. Bottom Strip: Domain Pills + 01 Index (Matching 00:01-00:04 in Video) */}
       <div className="pt-3 border-t border-neutral-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono shrink-0">
         {/* Left: Solid Pill Button + Outlined Domain Links */}
         <div className="flex flex-wrap items-center gap-2">
@@ -180,12 +181,12 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
           </a>
         </div>
 
-        {/* Right: Location + // 01 Index */}
+        {/* Right: Location + 01 Index */}
         <div className="flex items-center gap-3 text-neutral-600 dark:text-neutral-400 ml-auto">
           <span className="hidden sm:inline text-[11px] text-neutral-500 dark:text-neutral-400">
             [{location}]
           </span>
-          <span className="font-bold text-sm text-black dark:text-white">// 01</span>
+          <span className="relative px-2.5 py-1 font-mono text-[10px] font-bold text-black dark:text-white before:absolute before:left-0 before:top-0 before:h-[6px] before:w-[6px] before:border-l before:border-t before:border-amber-600 dark:before:border-amber-500 after:absolute after:bottom-0 after:right-0 after:h-[6px] after:w-[6px] after:border-b after:border-r after:border-amber-600 dark:after:border-amber-500">01</span>
         </div>
       </div>
     </section>

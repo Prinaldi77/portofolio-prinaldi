@@ -1,41 +1,71 @@
 # Portfolio Design System & Guidelines
 
-## Core Principles & Vibe
-- **Vibe**: High-contrast, Neo-Brutalist, structured tech aesthetic with clean borders and tactile elevation.
-- **Rhythm**: 4px grid, line-height 1.63 on body text, hard drop shadows, pill badges.
-- **Stack**: React 19, TypeScript, Tailwind CSS, Vite, Lucide Icons, Framer Motion.
+Warm Ink Editorial Canvas — implementation reference for the current build.
+The previous neo-brutalist rules (pure black/white, `shadow-hard` offsets) are retired and must not be reintroduced.
 
----
+## 1. Visual language
 
-## Design Tokens
+Personal software-engineering portfolio for recruiters and clients. One editorial canvas with a 26px dot grid, oversized Space Grotesk display type, Instrument Serif italic section titles, and a single warm orange accent used for selection brackets, ticks, and active states.
 
-### Colors
-- **Surface / Background (Light)**: `#FFFFFF`
-- **Surface / Background (Dark)**: `#0A0A0A`
-- **Text (Light)**: `#000000`
-- **Text (Dark)**: `#FFFFFF`
-- **Border (Light)**: `#000000`
-- **Border (Dark)**: `#262626` / `#404040`
-- **Hard Shadow (Light)**: `4px 4px 0px 0px #000000`
-- **Hard Shadow (Dark)**: `4px 4px 0px 0px #FFFFFF`
+## 2. Tokens (`tailwind.config.js`)
 
-### Radii & Shadows
-- **Buttons / Pills**: `rounded-full` or `rounded-xl`
-- **Cards**: `rounded-3xl`
-- **Inputs**: `rounded-xl`
-- **Elevation**: `shadow-hard` and `shadow-hard-sm`
+| Token | Value | Role |
+| --- | --- | --- |
+| `ink` | `#0B0A09` | Dark canvas |
+| `paper` | `#F7F5F0` | Light canvas |
+| `bone` | `#D8D2C6` | Labels and metadata on dark |
+| `figma` | `#FF5A1F` | Accent alias (same as amber-500) |
+| `amber-400/500/600` | `#FF7A45 / #FF5A1F / #C2410C` | Accent scale (light mode uses 600) |
+| `rounded-3xl` | `24px` | Showcase cards |
+| `rounded-2xl` | `16px` | Inner panels and message bubbles |
+| `rounded-xl` | `12px` | Inputs and credential boxes |
+| `rounded-full` | `9999px` | Pills, nav dock, filter controls |
 
----
+Card surfaces: `#0F0F11` (dark) and `#FFFFFF` (light), with `border-neutral-200 dark:border-white/15`.
+Legacy tokens (`obsidian`, `charcoal`, `graphite`, `surface`, `main`, `border`, `muted`, `primary`, `shadow-hard*`) are unused; do not add new usages.
 
-## Layout & Components Pattern
+## 3. Contrast (measured)
 
-1. **Floating Badges / Pills**:
-   - Structured skill badges with monochrome borders, clear contrast, and tactile shadows.
-2. **Fixed Bottom Status Bar**:
-   - Bottom status bar containing "Open for Work" pulse indicator, location, current date, and quick drawer actions.
-3. **Timeline / Journey**:
-   - Responsive vertical timeline with archived milestone indicators and technical badges.
-4. **Interactive Guestbook Drawer**:
-   - Slide-out drawer with OAuth trigger actions (GitHub/Google) and visitor log integration.
-5. **Dark / Light Mode**:
-   - Full WCAG AA contrast compliance across both color modes with persistent user preference.
+| Pair | Ratio | Verdict |
+| --- | --- | --- |
+| `#F4F1EA` on `#0B0A09` | 17.5:1 | AAA |
+| `#A3A3A3` on `#0B0A09` | 7.9:1 | AAA |
+| `#D8D2C6` on `#0B0A09` | 13.1:1 | AAA |
+| `#FF5A1F` on `#0B0A09` | 6.3:1 | AA |
+| `#141210` on `#F7F5F0` | 17.2:1 | AAA |
+| `#525252` (neutral-600) on `#F7F5F0` | 7.2:1 | AAA |
+| `#C2410C` on `#F7F5F0` | 4.75:1 | AA |
+
+`text-neutral-500` on paper is ~4.35:1 and is not allowed for text at small sizes. Always-dark panels (the About portrait print) must use dark-panel colors (`text-bone`, `text-amber-500`, `text-neutral-400`) with no `dark:` variant, because their background never changes with the theme.
+
+## 4. Typography
+
+- **Space Grotesk** (`font-display`): `PRINALDI` wordmark, statements, card titles.
+- **Instrument Serif italic** (`font-serif`): section titles in Title Case.
+- **Plus Jakarta Sans** (`font-sans`): body copy and every UI label. Labels use 10–11px, semibold, uppercase, with an orange tick.
+- **JetBrains Mono** (`font-mono`): numerals only — section index, years, `FIG. 01`, metrics. Never prose labels.
+
+## 5. Canvas, surfaces, and marking
+
+- `.canvas-grid` paints the 26px dot grid (10% black light / 7% white dark).
+- The Hero is sticky on `lg` and the following sections scroll inside an opaque curtain (`bg-paper dark:bg-ink canvas-grid`). Keep the curtain opaque and keep its shadow soft in light mode.
+- Section indices sit in two Figma-style corner brackets (top-left + bottom-right, 2px accent). The old `//` prefix is retired.
+
+## 6. Sections
+
+1. **Hero** — 3-column editorial strip, giant wordmark with masked reveal, pointer-parallax node field, domain pills, `01` index.
+2. **About** — competency pills, portrait print developing inside an always-dark panel, 3-line statement, field notes, academic credential box.
+3. **Skills** — asymmetric 5-card matrix with domain tabs.
+4. **Projects** — perimeter gallery, search + category pills with a sliding `layoutId` indicator, filtered project cards, explicit empty state.
+5. **Organizations** — framed HIMA TI card with role history and numbered programs.
+6. **Contact** — availability card, copyable email, Web3Forms inquiry form with idle/loading/error/success states, 4-column archive footer.
+
+## 7. Motion
+
+Masked wordmark reveal, pointer depth parallax, portrait developing in 3D, `layoutId` pill slides, and the sticky curtain transition. Every motion is triggered by user action or a single scroll entry (`once`). No decorative infinite loops; the Hero node field parks its requestAnimationFrame loop once easing converges and is desktop-only.
+
+## 8. Interaction rules
+
+- Minimum 44px touch targets on primary controls.
+- Theme preference lives in `localStorage.theme` and is applied inline in `index.html` before first paint; dark is the default.
+- The guestbook drawer closes on Escape, locks body scroll, and reports load, empty, error, and success states explicitly.
