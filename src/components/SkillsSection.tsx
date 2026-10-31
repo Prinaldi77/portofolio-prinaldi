@@ -186,10 +186,10 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
     const isDimmed = focusedDomain !== 'ALL' && focusedDomain !== cardId;
     return `p-6 rounded-3xl border transition-all duration-300 ${
       isHighlighted
-        ? 'border-amber-500 bg-neutral-50 dark:bg-[#141418] ring-1 ring-amber-500/40'
+        ? 'border-amber-500 bg-neutral-50 dark:bg-ink-inset ring-1 ring-amber-500/40'
         : isDimmed
-        ? 'border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0F0F11] opacity-50 hover:opacity-100'
-        : 'border-neutral-200 dark:border-white/15 bg-white dark:bg-[#0F0F11] hover:border-black dark:hover:border-white/40'
+        ? 'border-neutral-200 dark:border-white/10 bg-white dark:bg-ink-panel opacity-50 hover:opacity-100'
+        : 'border-neutral-200 dark:border-white/15 bg-white dark:bg-ink-panel hover:border-black dark:hover:border-white/40'
     }`;
   };
 
@@ -226,7 +226,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
           <div
             role="group"
             aria-label={isId ? 'Sorot Bidang Keahlian' : 'Highlight Skill Domain'}
-            className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl sm:rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-[#121215]"
+            className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl sm:rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised"
           >
             {domainTabs.map((tab) => {
               const isActive = focusedDomain === tab.id;

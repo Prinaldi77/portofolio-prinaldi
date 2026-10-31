@@ -106,7 +106,7 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
         >
           {/* Left 7 Cols: Identity & Key Engineering Credentials */}
           <div className="lg:col-span-7 flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] font-sans text-[11px] font-semibold text-black dark:text-white uppercase tracking-[0.08em]">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised font-sans text-[11px] font-semibold text-black dark:text-white uppercase tracking-[0.08em]">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>{name}</span>
             </span>
@@ -161,21 +161,21 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
 
           <a
             href="#projects"
-            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
           >
             FULL-STACK WEB
           </a>
 
           <a
             href="#projects"
-            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
           >
             ANDROID & FLUTTER
           </a>
 
           <a
             href="#skills"
-            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
+            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
           >
             IOT & EMBEDDED
           </a>
@@ -186,7 +186,7 @@ export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang =
           <span className="hidden sm:inline text-[11px] text-neutral-500 dark:text-neutral-400">
             [{location}]
           </span>
-          <span className="relative px-2.5 py-1 font-mono text-[10px] font-bold text-black dark:text-white before:absolute before:left-0 before:top-0 before:h-[6px] before:w-[6px] before:border-l before:border-t before:border-amber-600 dark:before:border-amber-500 after:absolute after:bottom-0 after:right-0 after:h-[6px] after:w-[6px] after:border-b after:border-r after:border-amber-600 dark:after:border-amber-500">01</span>
+          <span className="relative px-2.5 py-1 font-mono text-[10px] font-bold text-black dark:text-white before:absolute before:left-0 before:top-0 before:h-2.5 before:w-2.5 before:border-l-2 before:border-t-2 before:border-amber-600 dark:before:border-amber-500 after:absolute after:bottom-0 after:right-0 after:h-2.5 after:w-2.5 after:border-b-2 after:border-r-2 after:border-amber-600 dark:after:border-amber-500">01</span>
         </div>
       </div>
     </section>

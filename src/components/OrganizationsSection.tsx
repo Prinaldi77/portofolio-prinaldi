@@ -54,7 +54,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="p-6 sm:p-9 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11] hover:border-black dark:hover:border-white/40 transition-colors"
+              className="p-6 sm:p-9 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-ink-panel hover:border-black dark:hover:border-white/40 transition-colors"
             >
               {/* Card Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-white/10">
@@ -72,7 +72,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                   </div>
                 </div>
 
-                <div className="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#141418] font-mono text-xs font-bold text-black dark:text-white">
+                <div className="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-inset font-mono text-xs font-bold text-black dark:text-white">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
                   <span>{org.period}</span>
                 </div>
@@ -87,7 +87,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                     {org.roles.map((item, rIdx) => (
                       <div
                         key={rIdx}
-                        className="flex items-center justify-between p-3.5 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#141418]"
+                        className="flex items-center justify-between p-3.5 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-ink-inset"
                       >
                         <div className="flex items-center gap-2.5">
                           <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
@@ -112,7 +112,7 @@ export const OrganizationsSection: React.FC<OrganizationsSectionProps> = ({
                     {org.programs.map((prog, pIdx) => (
                       <div
                         key={pIdx}
-                        className="p-4 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#141418] hover:border-black dark:hover:border-white/30 transition-colors"
+                        className="p-4 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-ink-inset hover:border-black dark:hover:border-white/30 transition-colors"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
                           <div className="flex items-center gap-2">

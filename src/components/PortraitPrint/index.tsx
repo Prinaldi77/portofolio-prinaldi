@@ -48,7 +48,7 @@ export const PortraitPrint: React.FC<PortraitPrintProps> = ({ src, alt, caption,
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#08080A] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20 [perspective:1600px]"
+      className="relative overflow-hidden rounded-[32px] border border-white/10 bg-ink-deep px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20 [perspective:1600px]"
     >
       {/* Faint grid keeps the dark panel from reading as an empty box on mobile. */}
       <div

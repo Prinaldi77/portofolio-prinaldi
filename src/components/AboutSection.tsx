@@ -30,10 +30,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const cvBtnText = downloadCvLabel || (isId ? 'UNDUH RESUME (CV)' : 'DOWNLOAD RESUME (CV)');
 
   const topPills = [
-    { symbol: '+', label: 'NEXT.JS & NODE.JS', href: '#skills' },
-    { symbol: '#', label: 'SUPABASE & SQLITE', href: '#skills' },
-    { symbol: '*', label: isId ? 'AKADEMIK IPK 3.84' : 'GPA 3.84 UNIKU', href: '#about' },
-    { symbol: 'o', label: isId ? 'POTRET PROFIL FIG.01' : 'PORTRAIT FIG.01', href: '#about' },
+    { label: 'NEXT.JS & NODE.JS', href: '#skills' },
+    { label: 'SUPABASE & SQLITE', href: '#skills' },
+    { label: isId ? 'AKADEMIK IPK 3.84' : 'GPA 3.84 UNIKU', href: '#about' },
+    { label: isId ? 'POTRET PROFIL FIG.01' : 'PORTRAIT FIG.01', href: '#about' },
   ];
 
   const portraitCaption = `FIG. 01 · ${data?.role || 'Full Stack Developer'}`;
@@ -63,12 +63,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                 className={`inline-flex items-center gap-2 px-3.5 min-h-[38px] rounded-full font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] border transition-colors ${
                   idx === 3
                     ? 'bg-black text-white border-black dark:bg-white dark:text-black dark:border-white'
-                    : 'bg-neutral-100 text-neutral-700 border-neutral-300 dark:bg-[#121215] dark:text-neutral-300 dark:border-white/15 hover:border-black dark:hover:border-white'
+                    : 'bg-neutral-100 text-neutral-700 border-neutral-300 dark:bg-ink-raised dark:text-neutral-300 dark:border-white/15 hover:border-black dark:hover:border-white'
                 }`}
               >
-                <span className="w-4 h-4 rounded-full border border-current flex items-center justify-center text-[10px] leading-none">
-                  {pill.symbol}
-                </span>
+                <span aria-hidden="true" className="h-2.5 w-0.5 shrink-0 rounded-full bg-amber-600 dark:bg-amber-500" />
                 <span>{pill.label}</span>
               </a>
             ))}
@@ -144,7 +142,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
             className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4"
           >
             {/* Academic Credentials */}
-            <div className="p-5 rounded-2xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11] flex flex-col justify-between">
+            <div className="p-5 rounded-2xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-ink-panel flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-2 text-[11px] font-semibold text-neutral-600 dark:text-bone uppercase tracking-[0.1em]">
                   <GraduationCap className="w-4 h-4 text-amber-600 dark:text-amber-500" />

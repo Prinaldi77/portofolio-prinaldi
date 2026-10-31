@@ -95,7 +95,7 @@ export const BottomBar: React.FC<BottomBarProps> = ({
             type="button"
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="min-w-[38px] min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] text-black dark:text-white hover:border-black dark:hover:border-white flex items-center justify-center transition-colors cursor-pointer"
+            className="min-w-[38px] min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised text-black dark:text-white hover:border-black dark:hover:border-white flex items-center justify-center transition-colors cursor-pointer"
           >
             <ArrowUp className="w-3.5 h-3.5" />
           </button>

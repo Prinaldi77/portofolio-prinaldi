@@ -12,17 +12,19 @@ Personal software-engineering portfolio for recruiters and clients. One editoria
 | Token | Value | Role |
 | --- | --- | --- |
 | `ink` | `#0B0A09` | Dark canvas |
+| `ink-panel` | `#100E0C` | Dark cards and panels |
+| `ink-raised` | `#16130F` | Dark pills, controls, inputs |
+| `ink-inset` | `#1A1713` | Nested wells and avatars |
+| `ink-deep` | `#080706` | Always-dark portrait stage |
 | `paper` | `#F7F5F0` | Light canvas |
 | `bone` | `#D8D2C6` | Labels and metadata on dark |
-| `figma` | `#FF5A1F` | Accent alias (same as amber-500) |
 | `amber-400/500/600` | `#FF7A45 / #FF5A1F / #C2410C` | Accent scale (light mode uses 600) |
 | `rounded-3xl` | `24px` | Showcase cards |
 | `rounded-2xl` | `16px` | Inner panels and message bubbles |
 | `rounded-xl` | `12px` | Inputs and credential boxes |
 | `rounded-full` | `9999px` | Pills, nav dock, filter controls |
 
-Card surfaces: `#0F0F11` (dark) and `#FFFFFF` (light), with `border-neutral-200 dark:border-white/15`.
-Legacy tokens (`obsidian`, `charcoal`, `graphite`, `surface`, `main`, `border`, `muted`, `primary`, `shadow-hard*`) are unused; do not add new usages.
+Card surfaces: `ink-panel` (dark) and `#FFFFFF` (light), with `border-neutral-200 dark:border-white/15`. Every dark surface uses the warm `ink-*` scale above; cool charcoal hexes (`#0F0F11`, `#121215`, `#141418`) are retired and must not be reintroduced. The legacy tokens (`obsidian`, `charcoal`, `graphite`, `surface`, `main`, `border`, `muted`, `primary`, `accent`, `figma`, `shadow-hard*`) have been removed from `tailwind.config.js`.
 
 ## 3. Contrast (measured)
 
@@ -49,6 +51,7 @@ Legacy tokens (`obsidian`, `charcoal`, `graphite`, `surface`, `main`, `border`, 
 
 - `.canvas-grid` paints the 26px dot grid (10% black light / 7% white dark).
 - The Hero is sticky on `lg` and the following sections scroll inside an opaque curtain (`bg-paper dark:bg-ink canvas-grid`). Keep the curtain opaque and keep its shadow soft in light mode.
+- The curtain's grid is phase-shifted in `App.tsx` so its dots continue the page grid across the rounded seam; re-run that alignment on resize and after fonts load.
 - Section indices sit in two Figma-style corner brackets (top-left + bottom-right, 2px accent). The old `//` prefix is retired.
 
 ## 6. Sections

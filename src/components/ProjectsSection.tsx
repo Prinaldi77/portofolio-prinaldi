@@ -224,7 +224,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               </p>
 
               {/* Interactive Search Pill Bar (Matching 00:10-00:17 center prompt bar in Video) */}
-              <div className="w-full max-w-xl mt-6 p-1.5 rounded-full border border-white/20 bg-[#141418]/95 shadow-xl flex items-center gap-2">
+              <div className="w-full max-w-xl mt-6 p-1.5 rounded-full border border-white/20 bg-ink-inset/95 shadow-xl flex items-center gap-2">
                 <div className="pl-3.5 text-neutral-400 shrink-0">
                   <Search className="w-4 h-4" />
                 </div>
@@ -335,7 +335,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-12 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11] text-center max-w-xl mx-auto"
+              className="p-12 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-ink-panel text-center max-w-xl mx-auto"
             >
               <div className="w-12 h-12 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center mx-auto mb-4">
                 <FolderSearch className="w-6 h-6" />
@@ -381,7 +381,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                           isEven ? 'lg:order-2' : 'lg:order-1'
                         }`}
                       >
-                        <div className="relative group rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-[#0F0F11] p-4 sm:p-6 overflow-hidden transition-colors duration-300 hover:border-black dark:hover:border-white/40">
+                        <div className="relative group rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-ink-panel p-4 sm:p-6 overflow-hidden transition-colors duration-300 hover:border-black dark:hover:border-white/40">
                           {/* Top bar metadata */}
                           <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-200 dark:border-white/10 select-none">
                             <div className="flex items-center gap-1.5">
@@ -416,7 +416,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         <div>
                           {/* Monospace Tag (Zero em-dash per R-02) */}
                           <div className="flex items-center gap-2 mb-3">
-                            <span className="px-3 py-1 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] font-sans text-[10.5px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-[0.08em]">
+                            <span className="px-3 py-1 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised font-sans text-[10.5px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-[0.08em]">
                               [ {formattedIndex} ] · {project.category}
                             </span>
                           </div>
@@ -433,7 +433,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
                           {/* Real Project Metrics */}
                           {project.metrics && project.metrics.length > 0 && (
-                            <div className="grid grid-cols-3 gap-2 mt-5 py-3 px-3.5 rounded-2xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11] font-mono text-[11px]">
+                            <div className="grid grid-cols-3 gap-2 mt-5 py-3 px-3.5 rounded-2xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-ink-panel font-mono text-[11px]">
                               {project.metrics.map((metric, mIdx) => (
                                 <div key={mIdx}>
                                   <span className="block text-[10px] text-neutral-600 dark:text-neutral-400 uppercase">
@@ -477,7 +477,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                               href={project.demoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] text-black dark:text-white font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:border-black dark:hover:border-white transition-colors"
+                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised text-black dark:text-white font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:border-black dark:hover:border-white transition-colors"
                             >
                               <span>{isId ? 'Lihat Demo' : 'Live Demo'}</span>
                               <ExternalLink className="w-3.5 h-3.5" />
@@ -489,7 +489,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                               href={project.caseStudyUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] text-black dark:text-white font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:border-black dark:hover:border-white transition-colors"
+                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised text-black dark:text-white font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:border-black dark:hover:border-white transition-colors"
                             >
                               <span>{isId ? 'Dokumentasi Proyek' : 'Project Docs'}</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />

@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 group select-none shrink-0 min-h-[44px]"
             aria-label="Muhamad Prinaldi Portfolio Home"
           >
-            <div className="w-10 h-10 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] overflow-hidden flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised overflow-hidden flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
               <img
                 src="/assets/logo-badge-black.svg"
                 alt="Prinaldi Logo"
@@ -126,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Center: Floating Pill Switcher with Fluid Sliding Indicator */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center p-1 rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-100/90 dark:bg-[#121215]/90"
+            className="hidden lg:flex items-center p-1 rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-100/90 dark:bg-ink-raised/90"
           >
             {desktopNavLinks.map((link) => {
               const isActive = activeSection === link.href;
@@ -161,7 +161,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 onClick={onOpenGuestbook}
                 aria-label="Open Guestbook Drawer"
-                className="hidden xl:inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-800 dark:text-neutral-200 hover:border-black dark:hover:border-white transition-colors select-none"
+                className="hidden xl:inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-800 dark:text-neutral-200 hover:border-black dark:hover:border-white transition-colors select-none"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>{isId ? 'Buku Tamu' : 'Guestbook'}</span>
@@ -171,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Language Switcher ID | ENG */}
             {onToggleLang && (
               <div
-                className="inline-flex items-center p-1 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#121215] text-xs font-mono font-bold"
+                className="inline-flex items-center p-1 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised text-xs font-mono font-bold"
                 role="group"
                 aria-label="Language Selector"
               >
@@ -208,7 +208,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
               title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="min-w-[44px] min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#121215] text-neutral-800 dark:text-neutral-200 flex items-center justify-center hover:border-black dark:hover:border-white transition-colors"
+              className="min-w-[44px] min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised text-neutral-800 dark:text-neutral-200 flex items-center justify-center hover:border-black dark:hover:border-white transition-colors"
             >
               {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -228,7 +228,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 text-black dark:text-white bg-white dark:bg-[#121215] font-sans text-xs font-semibold uppercase tracking-[0.04em]"
+              className="lg:hidden inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 text-black dark:text-white bg-white dark:bg-ink-raised font-sans text-xs font-semibold uppercase tracking-[0.04em]"
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
             >
@@ -256,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setActiveSection(link.href);
                   }
                 }}
-                className="flex items-center justify-between px-4 min-h-[44px] rounded-xl font-sans text-xs font-semibold uppercase tracking-[0.04em] text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-[#121215] transition-colors"
+                className="flex items-center justify-between px-4 min-h-[44px] rounded-xl font-sans text-xs font-semibold uppercase tracking-[0.04em] text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-ink-raised transition-colors"
               >
                 <span>{link.label}</span>
                 <span className="text-neutral-400 dark:text-neutral-500 text-[10px]">·</span>

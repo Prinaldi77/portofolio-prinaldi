@@ -122,7 +122,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
       if (dbEntries) {
         const mapped: GuestbookEntry[] = dbEntries.map((item) => {
           const d = new Date(item.created_at);
-          const formattedDate = `${d.getDate()} ${d.toLocaleString('default', {
+          const formattedDate = `${d.getDate()} ${d.toLocaleString(isId ? 'id-ID' : 'en-US', {
             month: 'short',
           })} ${d.getFullYear()}, ${d.getHours().toString().padStart(2, '0')}:${d
             .getMinutes()
@@ -252,7 +252,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
     setFeedbackSuccess(false);
 
     const now = new Date();
-    const formattedDate = `${now.getDate()} ${now.toLocaleString('default', {
+    const formattedDate = `${now.getDate()} ${now.toLocaleString(isId ? 'id-ID' : 'en-US', {
       month: 'short',
     })} ${now.getFullYear()}, ${now.getHours().toString().padStart(2, '0')}:${now
       .getMinutes()
@@ -328,7 +328,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
         }`}
       >
         {/* Header */}
-        <div className="p-5 border-b border-neutral-200 dark:border-white/15 flex items-center justify-between bg-neutral-50 dark:bg-[#0F0F11] shrink-0">
+        <div className="p-5 border-b border-neutral-200 dark:border-white/15 flex items-center justify-between bg-neutral-50 dark:bg-ink-panel shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-black dark:bg-white text-white dark:text-black flex items-center justify-center">
               <MessageSquare className="w-4 h-4" />
@@ -350,7 +350,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label={isId ? 'Tutup Buku Tamu' : 'Close Guestbook'}
-            className="w-10 h-10 rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#141418] text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-inset text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-colors cursor-pointer"
             title="Close (ESC)"
           >
             <X className="w-4 h-4" />
@@ -358,7 +358,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
         </div>
 
         {/* Auth Controls */}
-        <div className="p-4 bg-neutral-100/70 dark:bg-[#0F0F11]/80 border-b border-neutral-200 dark:border-white/10 shrink-0">
+        <div className="p-4 bg-neutral-100/70 dark:bg-ink-panel/80 border-b border-neutral-200 dark:border-white/10 shrink-0">
           {!currentUser ? (
             <div>
               <p className="text-[11px] font-sans font-semibold text-neutral-700 dark:text-neutral-300 uppercase tracking-[0.1em] mb-2.5">
@@ -416,7 +416,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
             </div>
           ) : entries.length === 0 ? (
             <div className="text-center py-16 px-4">
-              <div className="w-12 h-12 rounded-2xl border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-[#0F0F11] flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-panel flex items-center justify-center mx-auto mb-3">
                 <MessageSquare className="w-6 h-6 text-black dark:text-white" />
               </div>
               <p className="font-display font-bold text-base text-black dark:text-white mb-1">
@@ -441,7 +441,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
                       className="w-8 h-8 rounded-full object-cover border border-neutral-300 dark:border-white/20 shrink-0"
                     />
                   ) : (
-                    <div className="w-8 h-8 rounded-full bg-neutral-200 dark:bg-[#17171A] border border-neutral-300 dark:border-white/15 flex items-center justify-center font-mono text-[11px] font-bold text-black dark:text-white shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-neutral-200 dark:bg-ink-inset border border-neutral-300 dark:border-white/15 flex items-center justify-center font-mono text-[11px] font-bold text-black dark:text-white shrink-0">
                       {getInitials(entry.name)}
                     </div>
                   )}
@@ -458,7 +458,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
                       </span>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl rounded-tl-sm bg-neutral-100 dark:bg-[#0F0F11] text-xs font-mono text-black dark:text-neutral-100 leading-relaxed border border-neutral-200 dark:border-white/10">
+                    <div className="p-3.5 rounded-2xl rounded-tl-sm bg-neutral-100 dark:bg-ink-panel text-xs font-mono text-black dark:text-neutral-100 leading-relaxed border border-neutral-200 dark:border-white/10">
                       {entry.message}
                     </div>
                   </div>
@@ -488,7 +488,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
           )}
 
           {!currentUser ? (
-            <div className="flex items-center justify-between p-3 rounded-2xl bg-neutral-100 dark:bg-[#0F0F11] border border-neutral-200 dark:border-white/10">
+            <div className="flex items-center justify-between p-3 rounded-2xl bg-neutral-100 dark:bg-ink-panel border border-neutral-200 dark:border-white/10">
               <span className="text-xs text-neutral-700 dark:text-neutral-300 font-medium">
                 {isId ? 'Masuk untuk menulis catatan:' : 'Sign in to leave a note:'}
               </span>
@@ -514,7 +514,7 @@ export const GuestbookDrawer: React.FC<GuestbookDrawerProps> = ({
                       ? `Tulis pesan sebagai ${currentUser.name}...`
                       : `Write a note as ${currentUser.name}...`
                   }
-                  className="flex-1 px-4 min-h-[44px] text-xs font-mono rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11] text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none"
+                  className="flex-1 px-4 min-h-[44px] text-xs font-mono rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-ink-panel text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none"
                 />
                 <button
                   type="submit"

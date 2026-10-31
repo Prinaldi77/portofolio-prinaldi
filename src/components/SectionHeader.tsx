@@ -19,11 +19,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     >
       <div className="flex items-center justify-between gap-4">
         <div className="flex min-w-0 items-baseline gap-3">
-          <span className="shrink-0 self-center rounded-full bg-black px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em] text-white dark:bg-white dark:text-black">
+          <span className="shrink-0 self-center rounded-full bg-black px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-white dark:bg-white dark:text-black">
             Bagian <span className="font-mono tracking-normal">{sectionNumber}</span>
           </span>
           {title && (
-            <span className="truncate font-serif text-lg italic leading-none text-black dark:text-[#FFFDF8] sm:text-[21px]">
+            <span className="truncate font-serif text-lg italic leading-none text-black dark:text-paper sm:text-[21px]">
               {title}
             </span>
           )}

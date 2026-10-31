@@ -123,7 +123,7 @@ export const Contact: React.FC<ContactProps> = ({
 
           <div className="lg:col-span-5 flex flex-col justify-end">
             <SectionLabel className="mb-2">{isId ? 'Ketersediaan kolaborasi' : 'Collaboration status'}</SectionLabel>
-            <div className="p-5 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11]">
+            <div className="p-5 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-ink-panel">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
                 <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] text-black dark:text-white">
@@ -143,7 +143,7 @@ export const Contact: React.FC<ContactProps> = ({
         <div className="py-12 sm:py-16 border-b border-neutral-200 dark:border-white/10">
           <SectionLabel className="mb-4">{isId ? 'Kirim surel langsung' : 'Direct email inquiry'}</SectionLabel>
 
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-6 sm:p-8 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-[#0F0F11]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 p-6 sm:p-8 rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-ink-panel">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5" />
@@ -232,7 +232,7 @@ export const Contact: React.FC<ContactProps> = ({
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder={isId ? 'Nama Anda' : 'Your Name'}
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#0F0F11] text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-neutral-400 text-sm focus:border-black dark:focus:border-white transition-colors"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-panel text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-neutral-400 text-sm focus:border-black dark:focus:border-white transition-colors"
                     />
                   </div>
                   <div>
@@ -249,7 +249,7 @@ export const Contact: React.FC<ContactProps> = ({
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="email@example.com"
-                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#0F0F11] text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-neutral-400 text-sm focus:border-black dark:focus:border-white transition-colors"
+                      className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-panel text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-neutral-400 text-sm focus:border-black dark:focus:border-white transition-colors"
                     />
                   </div>
                 </div>
@@ -272,7 +272,7 @@ export const Contact: React.FC<ContactProps> = ({
                         ? 'Tulis detail kebutuhan proyek atau pertanyaan Anda di sini...'
                         : 'Drop your project details or inquiry here...'
                     }
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-white/15 bg-white dark:bg-[#0F0F11] text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-neutral-400 text-sm focus:border-black dark:focus:border-white transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-panel text-black dark:text-white placeholder:text-neutral-500 dark:placeholder:text-neutral-400 text-sm focus:border-black dark:focus:border-white transition-colors resize-none"
                   />
                 </div>
 
@@ -380,7 +380,7 @@ export const Contact: React.FC<ContactProps> = ({
             © 2026 MUHAMAD PRINALDI. {isId ? 'SELURUH HAK CIPTA DILINDUNGI.' : 'ALL RIGHTS RESERVED.'}
           </p>
           <span className="uppercase tracking-wider">
-            OBSIDIAN EDITORIAL SHOWCASE · 2026
+            {isId ? 'PORTOFOLIO EDITORIAL · 2026' : 'EDITORIAL PORTFOLIO · 2026'}
           </span>
         </div>
       </div>
