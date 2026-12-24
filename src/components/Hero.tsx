@@ -1,192 +1,369 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, Disc } from 'lucide-react';
-import type { Profile, Language } from '../types/portfolio';
-import ParticleField from './ParticleField';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowRight, FileText, Mail, MessageSquare } from 'lucide-react';
+import type { Language, Profile } from '../types/portfolio';
+import HeroAtmosphere from './HeroAtmosphere';
 
 interface HeroProps {
   personalInfo?: Profile;
   profile?: Profile;
   currentLang?: Language;
+  onOpenGuestbook?: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ personalInfo, profile, currentLang = 'id' }) => {
+const ROTATING_PHRASES: Record<Language, readonly string[]> = {
+  id: [
+    'Web full-stack.',
+    'Mobile offline-first.',
+    'Live scoreboard.',
+    'IoT & embedded.',
+  ],
+  en: [
+    'Full-stack web.',
+    'Offline-first mobile.',
+    'Live scoring apps.',
+    'IoT & embedded.',
+  ],
+};
+
+const MARQUEE_ITEMS: readonly { index: string; label: string; detail: string }[] = [
+  { index: '01', label: 'Next.js', detail: 'App Router' },
+  { index: '02', label: 'Node.js', detail: 'REST API' },
+  { index: '03', label: 'Supabase', detail: 'Postgres' },
+  { index: '04', label: 'Flutter', detail: 'SQLite Drift' },
+  { index: '05', label: 'AGP', detail: 'Live Scoreboard' },
+  { index: '06', label: 'Photobooth', detail: 'iPad & QR' },
+  { index: '07', label: 'DompetKu', detail: 'Offline Ledger' },
+  { index: '08', label: 'ESP32', detail: 'Embedded C++' },
+];
+
+const GithubMark: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+  </svg>
+);
+
+const InstagramMark: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.9"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className={className}
+  >
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
+export const Hero: React.FC<HeroProps> = ({
+  personalInfo,
+  profile,
+  currentLang = 'id',
+  onOpenGuestbook,
+}) => {
   const data = profile || personalInfo;
   const isId = currentLang === 'id';
+  const prefersReducedMotion = useReducedMotion();
 
-  const name = data?.name || 'MUHAMAD PRINALDI';
-  const role = data?.role || 'Full Stack Developer';
+  const phrases = ROTATING_PHRASES[currentLang];
+  const [phraseIndex, setPhraseIndex] = useState(0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % phrases.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [phrases.length, prefersReducedMotion]);
+
+  const activePhrase = phrases[phraseIndex % phrases.length];
   const location = data?.locationCity || 'BANDUNG, ID';
+  const resumeUrl = data?.resumeUrl || '/resume.pdf';
+  const email = data?.email || 'muhamadprinaldi123@gmail.com';
+  const githubUrl = data?.socials?.github || 'https://github.com/Prinaldi77';
+  const instagramUrl = data?.socials?.instagram || 'https://www.instagram.com/prnldiiii/';
 
   return (
     <section
-      id="home"
+      id="hero-stage"
       aria-label="Hero Section"
-      className="relative lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] min-h-[540px] max-h-[920px] z-0 overflow-hidden bg-transparent text-black dark:text-white flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-4 sm:py-6 max-w-7xl mx-auto transition-colors"
+      className="relative h-full min-h-[100dvh] w-full z-0 overflow-hidden bg-paper dark:bg-ink flex flex-col justify-between text-[#141210] dark:text-[#F4F1EA] transition-colors"
     >
-      <ParticleField />
+      {/* Full-bleed warm atmospheric WebGL fog + tactile film grain */}
+      <HeroAtmosphere />
 
-      {/* 1. Upper 3-Column Editorial Strip (Matching 00:01 in Reference Video) */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 text-xs shrink-0">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
+      {/* Centered Editorial Hook Stage */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-[76px] pb-3 sm:pb-4 flex-1 flex flex-col items-center justify-center text-center">
+        {/* 1. High-Contrast Signature Plate (Warm Obsidian, architectural amber tick) */}
+        <motion.a
+          href="#about"
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-0.5 text-neutral-700 dark:text-neutral-300 font-medium leading-snug"
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="hero-signature-plate group inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-4 sm:mb-5 select-none transition-transform duration-300 hover:-translate-y-0.5"
         >
-          <p className="font-bold text-black dark:text-white">
-            {isId ? 'Rekayasa Sistem Web' : 'Engineering Web Systems'}
-          </p>
-          <p>{isId ? '& Aplikasi Mobile Android' : '& Native Mobile Apps'}</p>
-          <p className="text-neutral-600 dark:text-neutral-400">
-            {isId ? 'Siap Produksi Nyata' : 'Built for Real Production'}
-          </p>
-        </motion.div>
+          <span
+            aria-hidden="true"
+            className="h-3 w-0.5 shrink-0 rounded-full bg-amber-500"
+          />
+          <span className="font-sans text-[11px] sm:text-xs font-semibold tracking-[0.06em] text-[#F4F1EA]">
+            MUHAMAD PRINALDI
+          </span>
+          <span aria-hidden="true" className="text-neutral-500">·</span>
+          <span className="font-sans text-[11px] sm:text-xs font-medium text-bone">
+            {isId ? 'Informatika UNIKU' : 'Informatics UNIKU'}
+          </span>
+          <span aria-hidden="true" className="hidden sm:inline text-neutral-500">·</span>
+          <span className="hidden sm:inline font-mono text-[11px] font-semibold text-amber-400">
+            {isId ? '04 Sistem' : '04 Systems'}
+          </span>
+        </motion.a>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
+        {/* 2. 3-Line Kinetic Editorial Headline (Space Grotesk + Instrument Serif Italic) */}
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-0.5 text-neutral-700 dark:text-neutral-300 font-medium leading-snug"
+          transition={{ duration: 0.65, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display font-bold text-[clamp(2.1rem,min(5.4vw,8.3vh),4.55rem)] leading-[1.02] tracking-[-0.045em] text-[#141210] dark:text-[#F4F1EA] max-w-4xl"
         >
-          <p className="font-bold text-black dark:text-white">
-            {isId ? 'Arsitektur Kode Modular' : 'Modular Code Architecture'}
-          </p>
-          <p>{isId ? 'Dengan Integritas Basis Data' : 'With Strict Database Integrity'}</p>
-          <p className="text-neutral-600 dark:text-neutral-400">
-            Next.js · Node.js · Supabase · Flutter
-          </p>
-        </motion.div>
+          <span className="block">
+            {isId ? 'Merancang sistem nyata.' : 'Engineering real systems.'}
+          </span>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-          className="flex sm:flex-col items-center sm:items-end justify-between gap-2"
-        >
-          <div className="sm:text-right leading-snug">
-            <p className="font-bold text-black dark:text-white">
-              {isId ? 'Teknik Informatika UNIKU' : 'Informatics Engineering UNIKU'}
-            </p>
-            <p className="text-neutral-600 dark:text-neutral-400 font-mono text-[11px]">
-              {isId ? 'Semester 5 · IPK 3.84 / 4.00' : '5th Semester · GPA 3.84 / 4.00'}
-            </p>
-          </div>
-
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 px-4 min-h-[38px] rounded-full bg-black text-white dark:bg-white dark:text-black font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors select-none shrink-0"
+          {/* Rotating Kinetic Middle Line */}
+          <span
+            className="relative flex items-center justify-center overflow-hidden min-h-[1.12em] my-0.5"
+            aria-live="polite"
+            aria-atomic="true"
           >
-            <span>{isId ? 'JELAJAHI KARYA' : 'EXPLORE WORKS'}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </motion.div>
-      </div>
+            {prefersReducedMotion ? (
+              <span>{activePhrase}</span>
+            ) : (
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={`${currentLang}-${phraseIndex}`}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                  className="inline-flex flex-wrap justify-center"
+                >
+                  {activePhrase.split('').map((char, idx) => (
+                    <motion.span
+                      key={`${idx}-${char}`}
+                      variants={{
+                        hidden: { opacity: 0, y: '0.42em', filter: 'blur(4px)' },
+                        visible: {
+                          opacity: 1,
+                          y: '0em',
+                          filter: 'blur(0px)',
+                          transition: {
+                            duration: 0.36,
+                            delay: idx * 0.015,
+                            ease: [0.16, 1, 0.3, 1],
+                          },
+                        },
+                        exit: {
+                          opacity: 0,
+                          y: '-0.35em',
+                          filter: 'blur(3px)',
+                          transition: {
+                            duration: 0.2,
+                            delay: idx * 0.006,
+                            ease: [0.4, 0, 1, 1],
+                          },
+                        },
+                      }}
+                      className="inline-block whitespace-pre"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </motion.span>
+              </AnimatePresence>
+            )}
+          </span>
 
-      {/* 2. Centerpiece: Clean, Unobstructed Full-Width Giant PRINALDI Wordmark + Lower Editorial Row */}
-      <div className="relative flex-1 flex flex-col justify-center my-2 w-full">
-        {/* Giant Geometric Wordmark with Masked Reveal (No overlapping photos covering the name) */}
-        <div className="relative w-full overflow-hidden py-2 sm:py-4 select-none">
-          <motion.h1
-            initial={{ y: '105%' }}
-            animate={{ y: '0%' }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display font-black text-[17.2vw] sm:text-[15.4vw] lg:text-[clamp(7.8rem,14.5vw,13.8rem)] leading-[0.82] tracking-[-0.055em] text-black dark:text-white uppercase text-left"
-          >
-            PRINALDI
-          </motion.h1>
-        </div>
+          {/* Accent Editorial Line in Instrument Serif Italic */}
+          <span className="block font-serif italic font-normal text-[1.08em] leading-[1.05] tracking-[-0.02em] text-amber-600 dark:text-amber-500">
+            {isId ? 'Dibangun siap produksi.' : 'Built for real production.'}
+          </span>
+        </motion.h1>
 
-        {/* Lower Editorial Row Under Wordmark */}
+        {/* 3. Grounded, Specific Subheadline */}
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-4 sm:mt-5 max-w-xl mx-auto text-sm sm:text-[15.5px] lg:text-base leading-[1.58] text-neutral-700 dark:text-neutral-300 font-normal"
+        >
+          {isId
+            ? 'Dari live scoreboard perlombaan AGP, photobooth web iPad via QR, hingga aplikasi keuangan Android offline-first — dirancang modular dengan Next.js, Node.js, Supabase, dan Flutter.'
+            : 'From live-scoring competition platforms and QR-powered iPad web photobooths to offline-first Android finance ledgers — engineered with Next.js, Node.js, Supabase, and Flutter.'}
+        </motion.p>
+
+        {/* 4. Primary & Secondary CTA Row */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-4 sm:pt-6"
+          transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3"
         >
-          {/* Left 7 Cols: Identity & Key Engineering Credentials */}
-          <div className="lg:col-span-7 flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised font-sans text-[11px] font-semibold text-black dark:text-white uppercase tracking-[0.08em]">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>{name}</span>
-            </span>
+          <a
+            id="hero-cta-projects"
+            href="#projects"
+            className="hero-cta-primary group inline-flex items-center gap-2.5 px-6 min-h-[44px] rounded-xl font-sans text-sm font-bold text-[#F4F1EA] select-none transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <span>{isId ? 'Jelajahi Karya' : 'Explore Works'}</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
 
-            <span className="px-3.5 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 font-sans text-[11px] font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.08em]">
-              {isId ? '4 SISTEM TERDOKUMENTASI' : '4 DOCUMENTED SYSTEMS'}
-            </span>
+          <a
+            id="hero-cta-resume"
+            href={resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 min-h-[44px] rounded-xl bg-white/85 dark:bg-ink-raised/90 backdrop-blur-sm border border-neutral-300/90 dark:border-white/15 font-sans text-sm font-semibold text-[#141210] dark:text-[#F4F1EA] shadow-sm hover:border-neutral-900 dark:hover:border-white/40 hover:-translate-y-0.5 transition-all duration-200 select-none"
+          >
+            <FileText className="w-4 h-4 text-amber-600 dark:text-amber-500" />
+            <span>{isId ? 'Unduh Resume' : 'Download CV'}</span>
+          </a>
+        </motion.div>
 
-            <span className="px-3.5 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 font-sans text-[11px] font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.08em]">
-              HIMA TI UNIKU
-            </span>
-          </div>
+        {/* 5. Trust / Proof Micro-copy */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.28 }}
+          className="mt-3 text-xs text-neutral-600 dark:text-neutral-400 font-medium"
+        >
+          <span>{isId ? 'IPK ' : 'GPA '}</span>
+          <span className="font-mono font-semibold text-[#141210] dark:text-bone">
+            3.84 / 4.00
+          </span>
+          <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">·</span>
+          <span>Solo Full-Stack</span>
+          <span aria-hidden="true" className="mx-2 text-neutral-400 dark:text-neutral-600">·</span>
+          <span>{location}</span>
+        </motion.p>
 
-          {/* Right 5 Cols: Editorial Statement on Left + (Scroll) on Right */}
-          <div className="lg:col-span-5 flex flex-row items-end justify-between gap-4">
-            <div className="max-w-[310px] sm:max-w-[350px]">
-              <p className="flex items-center gap-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.12em] text-neutral-600 dark:text-bone mb-1">
-                <span aria-hidden="true" className="h-2.5 w-0.5 shrink-0 rounded-full bg-amber-600 dark:bg-amber-500" />
-                {role}
-              </p>
-              <h2 className="font-display font-bold text-base sm:text-lg lg:text-[22px] text-black dark:text-white leading-[1.2] tracking-tight">
-                {isId
-                  ? 'Merancang Sistem Web, Mobile & IoT dengan Presisi Arsitektur.'
-                  : 'Unveiling Production Web, Mobile & IoT Systems.'}
-              </h2>
-            </div>
+        {/* 6. Curated Quick-Action Row (Real channels only) */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-4 sm:mt-5 flex items-center justify-center gap-2.5"
+        >
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Prinaldi77"
+            title="GitHub"
+            className="w-10 h-10 rounded-xl border border-neutral-300/80 dark:border-white/15 bg-white/80 dark:bg-ink-raised/85 backdrop-blur-sm text-neutral-700 dark:text-neutral-300 hover:border-amber-600 dark:hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 hover:-translate-y-0.5 flex items-center justify-center transition-all duration-200"
+          >
+            <GithubMark className="w-[18px] h-[18px]" />
+          </a>
 
-            <a
-              href="#about"
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors min-h-[38px] shrink-0"
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram @prnldiiii"
+            title="Instagram"
+            className="w-10 h-10 rounded-xl border border-neutral-300/80 dark:border-white/15 bg-white/80 dark:bg-ink-raised/85 backdrop-blur-sm text-neutral-700 dark:text-neutral-300 hover:border-amber-600 dark:hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 hover:-translate-y-0.5 flex items-center justify-center transition-all duration-200"
+          >
+            <InstagramMark className="w-[18px] h-[18px]" />
+          </a>
+
+          <a
+            href={`mailto:${email}`}
+            aria-label={isId ? 'Kirim Email' : 'Send Email'}
+            title={email}
+            className="w-10 h-10 rounded-xl border border-neutral-300/80 dark:border-white/15 bg-white/80 dark:bg-ink-raised/85 backdrop-blur-sm text-neutral-700 dark:text-neutral-300 hover:border-amber-600 dark:hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 hover:-translate-y-0.5 flex items-center justify-center transition-all duration-200"
+          >
+            <Mail className="w-[18px] h-[18px]" />
+          </a>
+
+          {onOpenGuestbook && (
+            <button
+              type="button"
+              onClick={onOpenGuestbook}
+              aria-label={isId ? 'Buka Buku Tamu' : 'Open Guestbook'}
+              title={isId ? 'Buku Tamu' : 'Guestbook'}
+              className="w-10 h-10 rounded-xl border border-neutral-300/80 dark:border-white/15 bg-white/80 dark:bg-ink-raised/85 backdrop-blur-sm text-neutral-700 dark:text-neutral-300 hover:border-amber-600 dark:hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 hover:-translate-y-0.5 flex items-center justify-center transition-all duration-200"
             >
-              <span>({isId ? 'Gulir' : 'Scroll'})</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
-          </div>
+              <MessageSquare className="w-[17px] h-[17px]" />
+            </button>
+          )}
         </motion.div>
       </div>
 
-      {/* 3. Bottom Strip: Domain Pills + 01 Index (Matching 00:01-00:04 in Video) */}
-      <div className="pt-3 border-t border-neutral-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono shrink-0">
-        {/* Left: Solid Pill Button + Outlined Domain Links */}
-        <div className="flex flex-wrap items-center gap-2">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 pl-1.5 pr-4 min-h-[38px] rounded-full bg-black text-white dark:bg-white dark:text-black font-bold text-[11px] uppercase tracking-wider hover:opacity-90 transition-opacity"
+      {/* 7. Bottom-of-Fold Editorial Proof & Stack Marquee + 01 Corner Bracket */}
+      <div className="relative z-10 w-full border-t border-neutral-900/10 dark:border-white/10 bg-paper/45 dark:bg-ink/40 backdrop-blur-[3px] shrink-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center gap-4">
+          {/* Section 01 Index (Matches Warm Ink Figma Corner Brackets) */}
+          <span
+            aria-label="Section 01"
+            className="relative shrink-0 px-2.5 py-1 font-mono text-[10px] font-bold text-[#141210] dark:text-[#F4F1EA] before:absolute before:left-0 before:top-0 before:h-2.5 before:w-2.5 before:border-l-2 before:border-t-2 before:border-amber-600 dark:before:border-amber-500 after:absolute after:bottom-0 after:right-0 after:h-2.5 after:w-2.5 after:border-b-2 after:border-r-2 after:border-amber-600 dark:after:border-amber-500"
           >
-            <span className="w-6 h-6 rounded-full bg-white/15 dark:bg-black/15 flex items-center justify-center">
-              <Disc className="w-3.5 h-3.5" />
-            </span>
-            <span>{isId ? 'ARSIP KARYA' : 'WORK ARCHIVE'}</span>
-          </a>
-
-          <a
-            href="#projects"
-            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
-          >
-            FULL-STACK WEB
-          </a>
-
-          <a
-            href="#projects"
-            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
-          >
-            ANDROID & FLUTTER
-          </a>
-
-          <a
-            href="#skills"
-            className="inline-flex items-center px-3.5 min-h-[38px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised text-neutral-700 dark:text-neutral-300 hover:border-black dark:hover:border-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
-          >
-            IOT & EMBEDDED
-          </a>
-        </div>
-
-        {/* Right: Location + 01 Index */}
-        <div className="flex items-center gap-3 text-neutral-600 dark:text-neutral-400 ml-auto">
-          <span className="hidden sm:inline text-[11px] text-neutral-500 dark:text-neutral-400">
-            [{location}]
+            01
           </span>
-          <span className="relative px-2.5 py-1 font-mono text-[10px] font-bold text-black dark:text-white before:absolute before:left-0 before:top-0 before:h-2.5 before:w-2.5 before:border-l-2 before:border-t-2 before:border-amber-600 dark:before:border-amber-500 after:absolute after:bottom-0 after:right-0 after:h-2.5 after:w-2.5 after:border-b-2 after:border-r-2 after:border-amber-600 dark:after:border-amber-500">01</span>
+
+          {/* Edge-faded Marquee Track */}
+          <div
+            className="hero-marquee-mask relative flex-1 overflow-hidden select-none"
+            aria-label={isId ? 'Stack dan artefak produksi' : 'Engineering stack and shipped artifacts'}
+          >
+            <div className="hero-marquee-track flex items-center gap-8 w-max">
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className="flex items-center gap-8 shrink-0"
+                >
+                  {MARQUEE_ITEMS.map((item) => (
+                    <div
+                      key={`${dup}-${item.index}`}
+                      className="inline-flex items-center gap-2.5 text-xs whitespace-nowrap"
+                    >
+                      <span className="font-mono text-[10px] font-semibold text-amber-600 dark:text-amber-500">
+                        {item.index}
+                      </span>
+                      <span className="font-display font-bold tracking-tight text-[#141210] dark:text-[#F4F1EA]">
+                        {item.label}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="h-2.5 w-px bg-neutral-400/70 dark:bg-white/20"
+                      />
+                      <span className="font-sans text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
+                        {item.detail}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Subtle Scroll Anchor */}
+          <a
+            href="#about"
+            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-neutral-600 dark:text-neutral-400 hover:text-[#141210] dark:hover:text-[#F4F1EA] transition-colors shrink-0 min-h-[36px] px-1"
+          >
+            <span>({isId ? 'Gulir' : 'Scroll'})</span>
+            <ArrowDown className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
     </section>

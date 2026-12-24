@@ -8,6 +8,7 @@ interface NavbarProps {
   onToggleLang?: (lang: Language) => void;
   onOpenGuestbook?: () => void;
   resumeUrl?: string;
+  openingPhase?: 'intro' | 'hero' | 'curtain';
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -15,6 +16,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleLang,
   onOpenGuestbook,
   resumeUrl = '/resume.pdf',
+  openingPhase = 'hero',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('#home');
@@ -41,28 +43,30 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   // Track active section while scrolling for the sliding pill indicator
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'skills', 'projects', 'organizations', 'contact'];
+    const sectionIds = ['about', 'skills', 'projects', 'organizations', 'contact'];
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      if (scrollY < 260) {
+      if (openingPhase !== 'curtain') {
         setActiveSection('#home');
         return;
       }
+      let matched = '#home';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 180 && rect.bottom >= 180) {
-            setActiveSection(`#${id}`);
+          if (rect.top <= 200 && rect.bottom >= 160) {
+            matched = `#${id}`;
             break;
           }
         }
       }
+      setActiveSection(matched);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [openingPhase]);
 
   const toggleTheme = () => {
     setIsDark((prev) => !prev);
@@ -89,9 +93,26 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: isId ? 'KONTAK' : 'CONTACT', href: '#contact' },
   ];
 
+  const isHiddenInIntro = openingPhase === 'intro' && !isOpen;
+  const isElevated = openingPhase === 'curtain' || isOpen;
+
   return (
-    <header className="sticky top-0 z-50 bg-paper/90 dark:bg-ink/90 backdrop-blur-md border-b border-neutral-200 dark:border-white/10 transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isElevated ? 'px-3 sm:px-5 pt-2.5' : 'px-0 pt-0'
+      } ${
+        isHiddenInIntro
+          ? 'opacity-0 -translate-y-4 pointer-events-none'
+          : 'opacity-100 translate-y-0 pointer-events-auto'
+      }`}
+    >
+      <div
+        className={`mx-auto transition-all duration-500 ${
+          isElevated
+            ? 'max-w-6xl rounded-2xl bg-paper/88 dark:bg-ink/88 backdrop-blur-xl border border-neutral-200/90 dark:border-white/12 shadow-[0_10px_30px_rgba(20,18,16,0.08)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.48)] px-4 sm:px-5'
+            : 'max-w-7xl rounded-none bg-transparent border border-transparent px-4 sm:px-6 lg:px-8'
+        }`}
+      >
         <div className="flex items-center justify-between h-16 gap-3">
           {/* Left: Circular Logo Badge & Identity */}
           <a
@@ -100,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 group select-none shrink-0 min-h-[44px]"
             aria-label="Muhamad Prinaldi Portfolio Home"
           >
-            <div className="w-10 h-10 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised overflow-hidden flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-full border border-neutral-300/80 dark:border-white/15 bg-white/70 dark:bg-ink-raised/80 backdrop-blur-sm overflow-hidden flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform">
               <img
                 src="/assets/logo-badge-black.svg"
                 alt="Prinaldi Logo"
@@ -237,58 +258,58 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Drawer Menu */}
-      {isOpen && (
-        <div className="lg:hidden border-t border-neutral-200 dark:border-white/10 bg-paper dark:bg-ink transition-colors">
-          <div className="px-5 py-5 space-y-2">
-            {mobileNavLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  setIsOpen(false);
-                  if (link.isGuestbook && onOpenGuestbook) {
-                    e.preventDefault();
-                    onOpenGuestbook();
-                  } else {
-                    setActiveSection(link.href);
-                  }
-                }}
-                className="flex items-center justify-between px-4 min-h-[44px] rounded-xl font-sans text-xs font-semibold uppercase tracking-[0.04em] text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-ink-raised transition-colors"
-              >
-                <span>{link.label}</span>
-                <span className="text-neutral-400 dark:text-neutral-500 text-[10px]">·</span>
-              </a>
-            ))}
-            <div className="pt-4 border-t border-neutral-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-black text-white dark:bg-white dark:text-black font-sans text-xs font-semibold uppercase tracking-[0.04em]"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>{isId ? 'Unduh CV (PDF)' : 'Download CV (PDF)'}</span>
-              </a>
-              {onOpenGuestbook && (
-                <button
-                  type="button"
-                  onClick={() => {
+        {/* Mobile Drawer Menu */}
+        {isOpen && (
+          <div className="lg:hidden border-t border-neutral-200 dark:border-white/10 pb-4 pt-3 transition-colors">
+            <div className="space-y-1.5">
+              {mobileNavLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => {
                     setIsOpen(false);
-                    onOpenGuestbook();
+                    if (link.isGuestbook && onOpenGuestbook) {
+                      e.preventDefault();
+                      onOpenGuestbook();
+                    } else {
+                      setActiveSection(link.href);
+                    }
                   }}
-                  className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 font-sans text-xs font-semibold text-neutral-800 dark:text-neutral-200"
+                  className="flex items-center justify-between px-3.5 min-h-[44px] rounded-xl font-sans text-xs font-semibold uppercase tracking-[0.04em] text-black dark:text-white hover:bg-neutral-100 dark:hover:bg-ink-raised transition-colors"
                 >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>{isId ? 'Buku Tamu' : 'Guestbook'}</span>
-                </button>
-              )}
+                  <span>{link.label}</span>
+                  <span className="text-neutral-400 dark:text-neutral-500 text-[10px]">·</span>
+                </a>
+              ))}
+              <div className="pt-3 border-t border-neutral-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href={resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-black text-white dark:bg-white dark:text-black font-sans text-xs font-semibold uppercase tracking-[0.04em]"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>{isId ? 'Unduh CV (PDF)' : 'Download CV (PDF)'}</span>
+                </a>
+                {onOpenGuestbook && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsOpen(false);
+                      onOpenGuestbook();
+                    }}
+                    className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 font-sans text-xs font-semibold text-neutral-800 dark:text-neutral-200"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>{isId ? 'Buku Tamu' : 'Guestbook'}</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </header>
   );
 };

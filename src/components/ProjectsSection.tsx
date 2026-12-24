@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import type { Project, Language } from '../types/portfolio';
 import SectionHeader from './SectionHeader';
+import SectionLabel from './SectionLabel';
+import CircularProjectGallery, { type GallerySlideItem } from './CircularProjectGallery';
 
 interface ProjectsSectionProps {
   projects?: Project[];
@@ -34,6 +36,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const isId = currentLang === 'id';
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null);
+  const highlightTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimerRef.current !== undefined) {
+        window.clearTimeout(highlightTimerRef.current);
+      }
+    };
+  }, []);
 
   const filterOptions: { id: CategoryFilter; label: string; icon: React.ReactNode }[] = [
     {
@@ -57,6 +69,93 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       icon: <Sparkles className="w-3.5 h-3.5" />,
     },
   ];
+
+  // Curated 8 real production screenshots & mockups from /public/projects/
+  const galleryItems: readonly GallerySlideItem[] = useMemo(
+    () => [
+      {
+        id: 'slide-agp-mockup',
+        projectId: 'project-1',
+        image: '/projects/mockup-agp.jpg',
+        title: 'AGP Live Scoreboard',
+        subtitle: isId
+          ? 'Sistem informasi lomba & papan skor real-time (Next.js · Node.js · Supabase)'
+          : 'Real-time competition scoring & recapitulation platform (Next.js · Node.js · Supabase)',
+        category: isId ? 'WEB FULL-STACK' : 'FULL-STACK WEB',
+      },
+      {
+        id: 'slide-dompetku-hero',
+        projectId: 'project-4',
+        image: '/projects/dompetku-portfolio-hero-mobile.png',
+        title: 'DompetKu Mobile',
+        subtitle: isId
+          ? 'Aplikasi keuangan Android offline-first berbasis SQLite ledger & biometrik'
+          : 'Offline-first Android personal finance ledger with SQLite Drift & biometrics',
+        category: isId ? 'MOBILE FLUTTER' : 'FLUTTER MOBILE',
+      },
+      {
+        id: 'slide-photobooth-mockup',
+        projectId: 'project-3',
+        image: '/projects/mockup-photobooth.jpg',
+        title: 'Photobooth Karta',
+        subtitle: isId
+          ? 'Aplikasi web photobooth komersial iPad dengan unduh instan via QR Code'
+          : 'Commercial iPad web photobooth with custom frames & instant QR download',
+        category: isId ? 'WEB KOMERSIAL' : 'COMMERCIAL WEB',
+      },
+      {
+        id: 'slide-katapang-mockup',
+        projectId: 'project-2',
+        image: '/projects/mockup-katapang.jpg',
+        title: 'Pramuka SMPN 2 Katapang',
+        subtitle: isId
+          ? 'Portal informasi pangkalan gugus depan berbasis murni Node.js & MySQL'
+          : 'Institutional scout portal engineered with pure Node.js, Express & MySQL',
+        category: isId ? 'PORTAL WEB' : 'WEB PORTAL',
+      },
+      {
+        id: 'slide-agp-ui',
+        projectId: 'project-1',
+        image: '/projects/rekapitulasiagp.png',
+        title: isId ? 'Panel Rekapitulasi AGP' : 'AGP Judge Recap UI',
+        subtitle: isId
+          ? 'Antarmuka rekap penilaian juri lintas mata lomba secara terstruktur'
+          : 'Structured judge recapitulation view across multi-category competitions',
+        category: isId ? 'WEB FULL-STACK' : 'FULL-STACK WEB',
+      },
+      {
+        id: 'slide-dompetku-screens',
+        projectId: 'project-4',
+        image: '/projects/dompetku-portfolio-screens_1793185652419_7756188a.png',
+        title: isId ? 'DompetKu · Alur Layar' : 'DompetKu · App Screens',
+        subtitle: isId
+          ? 'Kunci PIN + sidik jari, backup file integritas, dan rincian kategori'
+          : 'PIN + fingerprint lock, integrity-checked file backups, and category breakdown',
+        category: isId ? 'MOBILE FLUTTER' : 'FLUTTER MOBILE',
+      },
+      {
+        id: 'slide-photobooth-ui',
+        projectId: 'project-3',
+        image: '/projects/photoboothkarta.png',
+        title: isId ? 'Photobooth · Bingkai & QR' : 'Photobooth · Frames & QR',
+        subtitle: isId
+          ? 'Pemilihan bingkai tematik HUT RI dan pengiriman hasil langsung ke ponsel'
+          : 'Thematic event frame selector and direct mobile delivery via QR scan',
+        category: isId ? 'WEB KOMERSIAL' : 'COMMERCIAL WEB',
+      },
+      {
+        id: 'slide-katapang-ui',
+        projectId: 'project-2',
+        image: '/projects/sisteminformasipramuka2katapang.png',
+        title: isId ? 'Arsip Portal Katapang' : 'Katapang Portal UI',
+        subtitle: isId
+          ? 'Publikasi jadwal kegiatan rutin dan galeri dokumentasi kepramukaan'
+          : 'Routine schedule publications and scout documentation gallery archive',
+        category: isId ? 'PORTAL WEB' : 'WEB PORTAL',
+      },
+    ],
+    [isId]
+  );
 
   // Filter projects by category and search query
   const filteredProjects = useMemo(() => {
@@ -90,23 +189,30 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     });
   }, [projects, activeFilter, searchQuery]);
 
-  // Build 6 perimeter showcase slots from real project images (Scene 3 in Reference Video)
-  const perimeterSlots = useMemo(() => {
-    const base = projects.length > 0 ? projects : [];
-    if (base.length === 0) return [];
-    return [
-      base[0 % base.length],
-      base[1 % base.length],
-      base[2 % base.length],
-      base[3 % base.length],
-      base[0 % base.length],
-      base[2 % base.length],
-    ];
-  }, [projects]);
-
   const handleResetFilter = () => {
     setActiveFilter('ALL');
     setSearchQuery('');
+  };
+
+  const handleJumpToProject = (projectId: string) => {
+    const isCurrentlyVisible = filteredProjects.some((p) => p.id === projectId);
+    if (!isCurrentlyVisible) {
+      setActiveFilter('ALL');
+      setSearchQuery('');
+    }
+
+    setHighlightedProjectId(projectId);
+    if (highlightTimerRef.current !== undefined) {
+      window.clearTimeout(highlightTimerRef.current);
+    }
+    highlightTimerRef.current = window.setTimeout(() => {
+      setHighlightedProjectId(null);
+    }, 2400);
+
+    window.requestAnimationFrame(() => {
+      const targetEl = document.getElementById(`project-card-${projectId}`);
+      targetEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   };
 
   return (
@@ -124,209 +230,99 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           className="mb-10 sm:mb-12"
         />
 
-        {/* SCENE 3 ADAPTATION (00:09 - 00:17 in Reference Video):
-            U-Shaped Perimeter Visual Gallery Frame + Left Vertical Dock + Central Interactive Filter Hub */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-[32px] border border-neutral-200 dark:border-white/15 bg-neutral-950 text-white p-5 sm:p-8 lg:p-10 mb-16 sm:mb-24 overflow-hidden shadow-2xl"
-        >
-          {/* Top Row of U-Shaped Perimeter Visual Gallery */}
-          {perimeterSlots.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8 opacity-85">
-              {perimeterSlots.slice(0, 4).map((slot, idx) => (
-                <a
-                  key={`perim-top-${idx}`}
-                  href={`#project-card-${slot.id}`}
-                  className="group relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 bg-neutral-900 block"
-                >
-                  <img
-                    src={slot.imageUrl}
-                    alt={slot.title}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 opacity-75 group-hover:opacity-100"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <span className="absolute bottom-2.5 left-3 right-3 font-mono text-[10px] font-bold text-neutral-200 truncate">
-                    {slot.title}
-                  </span>
-                </a>
-              ))}
-            </div>
-          )}
-
-          {/* Middle Area: Left Side Wing + Center Focal Hub + Right Side Wing */}
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center py-4 sm:py-6">
-            {/* Left Wing: Vertical Floating Icon Dock + Side Visual Card */}
-            <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-start justify-between gap-4">
-              {/* Floating Vertical Pill Icon Dock (Matching 00:10-00:17 left side in Video) */}
-              <div
-                role="group"
-                aria-label={isId ? 'Filter Kategori Cepat' : 'Quick Category Dock'}
-                className="inline-flex lg:flex-col items-center gap-2 p-1.5 rounded-full border border-white/15 bg-white/5 backdrop-blur-md"
-              >
-                {filterOptions.map((opt) => {
-                  const isActive = activeFilter === opt.id;
-                  return (
-                    <button
-                      key={`dock-${opt.id}`}
-                      type="button"
-                      onClick={() => setActiveFilter(opt.id)}
-                      title={opt.label}
-                      aria-label={opt.label}
-                      aria-pressed={isActive}
-                      className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                        isActive
-                          ? 'bg-white text-black shadow-md'
-                          : 'text-neutral-300 hover:text-white hover:bg-white/10'
-                      }`}
-                    >
-                      {opt.icon}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Left Perimeter Visual Card (Desktop) */}
-              {perimeterSlots[4] && (
-                <a
-                  href={`#project-card-${perimeterSlots[4].id}`}
-                  className="hidden lg:block relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-neutral-900 opacity-65 hover:opacity-100 transition-opacity"
-                >
-                  <img
-                    src={perimeterSlots[4].imageUrl}
-                    alt={perimeterSlots[4].title}
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                </a>
-              )}
-            </div>
-
-            {/* Center Focal Point: Title + Interactive Search Pill Bar + Sliding Filter Pills */}
-            <div className="lg:col-span-6 text-center flex flex-col items-center justify-center z-10 px-2">
-              <span className="inline-flex items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-300 mb-2"><span aria-hidden="true" className="h-2.5 w-0.5 shrink-0 rounded-full bg-amber-500" />{projects.length} {isId ? 'sistem terdokumentasi' : 'documented systems'}</span>
-
-              <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-[1.08]">
-                {isId ? 'Eksplorasi Karya &' : 'Your Next System'}
-                <span className="block text-neutral-300">
-                  {isId ? 'Rekayasa Sistem.' : 'Starts Here.'}
-                </span>
-              </h2>
-
-              <p className="mt-3 text-xs sm:text-sm text-neutral-300 max-w-md leading-relaxed">
-                {isId
-                  ? 'Saring arsip proyek berdasarkan arsitektur teknologi atau ketik kata kunci (Next.js, Flutter, Supabase, SQLite).'
-                  : 'Filter the project archive by architecture or search by stack (Next.js, Flutter, Supabase, SQLite).'}
-              </p>
-
-              {/* Interactive Search Pill Bar (Matching 00:10-00:17 center prompt bar in Video) */}
-              <div className="w-full max-w-xl mt-6 p-1.5 rounded-full border border-white/20 bg-ink-inset/95 shadow-xl flex items-center gap-2">
-                <div className="pl-3.5 text-neutral-400 shrink-0">
-                  <Search className="w-4 h-4" />
-                </div>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  aria-label={isId ? 'Cari proyek atau teknologi' : 'Search projects or stack'}
-                  placeholder={
-                    isId
-                      ? 'Cari proyek atau stack (mis. Next.js, Flutter, AGP)...'
-                      : 'Search project or stack (e.g. Next.js, Flutter, AGP)...'
-                  }
-                  className="w-full bg-transparent text-xs sm:text-sm font-mono text-white placeholder:text-neutral-400 focus:outline-none py-2"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    aria-label={isId ? 'Hapus pencarian' : 'Clear search'}
-                    className="p-1.5 text-neutral-400 hover:text-white cursor-pointer"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-                <a
-                  href="#project-list-anchor"
-                  className="px-4 sm:px-5 min-h-[38px] rounded-full bg-white text-black font-sans text-[11px] font-semibold uppercase tracking-[0.08em] flex items-center justify-center shrink-0 hover:bg-neutral-200 transition-colors"
-                >
-                  {isId ? 'LIHAT' : 'VIEW'} ({filteredProjects.length})
-                </a>
-              </div>
-
-              {/* Sliding Category Filter Pills (Animation 4: layoutId) */}
-              <div
-                role="tablist"
-                aria-label={isId ? 'Filter Kategori Proyek' : 'Project Category Filter'}
-                className="mt-4 inline-flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-full border border-white/15 bg-white/5"
-              >
-                {filterOptions.map((opt) => {
-                  const isActive = activeFilter === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveFilter(opt.id)}
-                      className={`relative px-3.5 min-h-[36px] rounded-full font-sans text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
-                        isActive ? 'text-black' : 'text-neutral-300 hover:text-white'
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="activeProjectFilterPill"
-                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                          className="absolute inset-0 rounded-full bg-white -z-0"
-                        />
-                      )}
-                      <span className="relative z-10 flex items-center gap-1.5">
-                        {opt.icon}
-                        <span>{opt.label}</span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Right Wing: Side Perimeter Visual Cards */}
-            <div className="hidden lg:flex lg:col-span-3 flex-col gap-4">
-              {perimeterSlots[5] && (
-                <a
-                  href={`#project-card-${perimeterSlots[5].id}`}
-                  className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-neutral-900 opacity-65 hover:opacity-100 transition-opacity"
-                >
-                  <img
-                    src={perimeterSlots[5].imageUrl}
-                    alt={perimeterSlots[5].title}
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                </a>
-              )}
-              {perimeterSlots[1] && (
-                <a
-                  href={`#project-card-${perimeterSlots[1].id}`}
-                  className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-neutral-900 opacity-50 hover:opacity-100 transition-opacity"
-                >
-                  <img
-                    src={perimeterSlots[1].imageUrl}
-                    alt={perimeterSlots[1].title}
-                    className="w-full h-full object-cover object-top"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                </a>
-              )}
-            </div>
+        {/* Editorial Section Intro */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <SectionLabel className="mb-2">
+              {projects.length} {isId ? 'sistem terdokumentasi · 08 layar nyata' : 'documented systems · 08 live captures'}
+            </SectionLabel>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black dark:text-white leading-[1.06]">
+              {isId ? 'EKSPLORASI KARYA & REKAYASA' : 'SELECTED SYSTEMS & ARCHIVE'}
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 font-normal max-w-xl">
+              {isId
+                ? 'Jelajahi tangkapan layar proyek nyata melalui galeri 3D melengkung, lalu saring dokumentasi arsitekturnya di bawah.'
+                : 'Browse real shipped captures through the curved 3D archive, then filter architectural case studies below.'}
+            </p>
           </div>
-        </motion.div>
+        </div>
+
+        {/* Interactive Curved 3D WebGL Gallery of Real Project Captures */}
+        <CircularProjectGallery
+          items={galleryItems}
+          currentLang={currentLang}
+          onSelectProject={handleJumpToProject}
+        />
+
+        {/* Theme-Aware Search & Sliding Category Filter Control Bar */}
+        <div className="mb-14 sm:mb-16 p-4 sm:p-5 rounded-3xl border border-neutral-200 dark:border-white/15 bg-white/85 dark:bg-ink-panel flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 transition-colors">
+          {/* Search Input */}
+          <div className="flex-1 flex items-center gap-2 px-4 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-ink-inset focus-within:border-amber-600 dark:focus-within:border-amber-500 transition-colors">
+            <Search className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label={isId ? 'Cari proyek atau teknologi' : 'Search projects or stack'}
+              placeholder={
+                isId
+                  ? 'Cari proyek atau stack (mis. Next.js, Flutter, AGP)...'
+                  : 'Search project or stack (e.g. Next.js, Flutter, AGP)...'
+              }
+              className="w-full bg-transparent text-xs sm:text-sm font-mono text-[#141210] dark:text-[#F4F1EA] placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none py-2"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label={isId ? 'Hapus pencarian' : 'Clear search'}
+                className="p-1 text-neutral-500 hover:text-black dark:hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+            <span className="font-mono text-[11px] font-bold text-amber-600 dark:text-amber-500 shrink-0">
+              {String(filteredProjects.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+            </span>
+          </div>
+
+          {/* Sliding Category Filter Pills (layoutId) */}
+          <div
+            role="tablist"
+            aria-label={isId ? 'Filter Kategori Proyek' : 'Project Category Filter'}
+            className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl sm:rounded-full border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised"
+          >
+            {filterOptions.map((opt) => {
+              const isActive = activeFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(opt.id)}
+                  className={`relative px-3.5 min-h-[36px] rounded-full font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-white dark:text-black'
+                      : 'text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeProjectFilterPill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-black dark:bg-white -z-0"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-1.5">
+                    {opt.icon}
+                    <span>{opt.label}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Detailed Project List Anchor */}
         <div id="project-list-anchor" className="scroll-mt-28">
@@ -361,6 +357,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <AnimatePresence mode="popLayout">
                 {filteredProjects.map((project, index) => {
                   const isEven = index % 2 === 1;
+                  const isHighlighted = highlightedProjectId === project.id;
                   const formattedIndex = String(index + 1).padStart(2, '0');
                   const techString = project.tags.join(' · ');
 
@@ -381,7 +378,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                           isEven ? 'lg:order-2' : 'lg:order-1'
                         }`}
                       >
-                        <div className="relative group rounded-3xl border border-neutral-200 dark:border-white/15 bg-neutral-100 dark:bg-ink-panel p-4 sm:p-6 overflow-hidden transition-colors duration-300 hover:border-black dark:hover:border-white/40">
+                        <div
+                          className={`relative group rounded-3xl border bg-neutral-100 dark:bg-ink-panel p-4 sm:p-6 overflow-hidden transition-all duration-300 ${
+                            isHighlighted
+                              ? 'border-amber-500 ring-2 ring-amber-500/45'
+                              : 'border-neutral-200 dark:border-white/15 hover:border-black dark:hover:border-white/40'
+                          }`}
+                        >
                           {/* Top bar metadata */}
                           <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-200 dark:border-white/10 select-none">
                             <div className="flex items-center gap-1.5">

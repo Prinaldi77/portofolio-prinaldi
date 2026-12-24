@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import type { TechStack, Language } from '../types/portfolio';
 import SectionHeader from './SectionHeader';
 import SectionLabel from './SectionLabel';
+import TechToolDock, { type DockToolItem } from './TechToolDock';
 
 interface SkillsSectionProps {
   categories?: TechStack[];
@@ -162,6 +163,19 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
   const isId = currentLang === 'id';
   const data = techStack || categories || [];
   const [focusedDomain, setFocusedDomain] = useState<string>('ALL');
+  const [selectedTool, setSelectedTool] = useState<DockToolItem | null>(null);
+
+  const handleSelectDomain = (domainId: string) => {
+    setFocusedDomain(domainId);
+    if (selectedTool && domainId !== selectedTool.domainId) {
+      setSelectedTool(null);
+    }
+  };
+
+  const handleSelectTool = (tool: DockToolItem | null) => {
+    setSelectedTool(tool);
+    setFocusedDomain(tool ? tool.domainId : 'ALL');
+  };
 
   const frontendCard = data.find((c) => c.category.toLowerCase().includes('front')) || data[0];
   const mobileCard = data.find((c) => c.category.toLowerCase().includes('mobile')) || data[1];
@@ -191,6 +205,40 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
         ? 'border-neutral-200 dark:border-white/10 bg-white dark:bg-ink-panel opacity-50 hover:opacity-100'
         : 'border-neutral-200 dark:border-white/15 bg-white dark:bg-ink-panel hover:border-black dark:hover:border-white/40'
     }`;
+  };
+
+  const renderSkillRow = (skill: { name: string }) => {
+    const isMatched = selectedTool?.matchSkillName === skill.name;
+    return (
+      <div
+        key={skill.name}
+        className={`group/item flex items-center justify-between py-3 select-none px-2 rounded-lg transition-colors ${
+          isMatched
+            ? 'bg-amber-600/10 dark:bg-amber-500/15'
+            : 'hover:bg-neutral-100/70 dark:hover:bg-white/5'
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          <TechIcon name={skill.name} />
+          <span
+            className={`text-sm transition-colors ${
+              isMatched
+                ? 'font-bold text-amber-700 dark:text-amber-400'
+                : 'font-medium text-neutral-800 dark:text-neutral-200 group-hover/item:text-black dark:group-hover/item:text-white'
+            }`}
+          >
+            {skill.name}
+          </span>
+        </div>
+        <span
+          className={`w-1.5 h-1.5 rounded-full transition-all ${
+            isMatched
+              ? 'bg-amber-600 dark:bg-amber-500 scale-125'
+              : 'bg-neutral-400 dark:bg-neutral-600 group-hover/item:bg-amber-500 group-hover/item:scale-125'
+          }`}
+        />
+      </div>
+    );
   };
 
   return (
@@ -234,7 +282,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setFocusedDomain(tab.id)}
+                  onClick={() => handleSelectDomain(tab.id)}
                   aria-pressed={isActive}
                   className={`relative px-3 min-h-[36px] rounded-full font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                     isActive
@@ -256,6 +304,14 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
           </div>
         </div>
 
+        {/* Interactive Tilted-Squircle Tech Stack Dock */}
+        <TechToolDock
+          currentLang={currentLang}
+          focusedDomain={focusedDomain}
+          selectedToolId={selectedTool?.id ?? null}
+          onSelectTool={handleSelectTool}
+        />
+
         {/* 5-Card Asymmetric Technical Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
           {/* Card 01: Frontend */}
@@ -265,7 +321,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => setFocusedDomain(focusedDomain === '01' ? 'ALL' : '01')}
+              onClick={() => handleSelectDomain(focusedDomain === '01' ? 'ALL' : '01')}
               className={`${getCardStyle('01')} cursor-pointer`}
             >
               <div className="flex items-center justify-between pb-3.5 border-b border-neutral-200 dark:border-white/10">
@@ -276,20 +332,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               </div>
 
               <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
-                {frontendCard.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group/item flex items-center justify-between py-3 select-none hover:bg-neutral-100/70 dark:hover:bg-white/5 px-1.5 rounded-lg transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <TechIcon name={skill.name} />
-                      <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200 group-hover/item:text-black dark:group-hover/item:text-white transition-colors">
-                        {skill.name}
-                      </span>
-                    </div>
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 group-hover/item:bg-amber-500 group-hover/item:scale-125 transition-all" />
-                  </div>
-                ))}
+                {frontendCard.skills.map(renderSkillRow)}
               </div>
             </motion.div>
           )}
@@ -301,7 +344,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => setFocusedDomain(focusedDomain === '02' ? 'ALL' : '02')}
+              onClick={() => handleSelectDomain(focusedDomain === '02' ? 'ALL' : '02')}
               className={`${getCardStyle('02')} cursor-pointer`}
             >
               <div className="flex items-center justify-between pb-3.5 border-b border-neutral-200 dark:border-white/10">
@@ -312,20 +355,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               </div>
 
               <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
-                {mobileCard.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group/item flex items-center justify-between py-3 select-none hover:bg-neutral-100/70 dark:hover:bg-white/5 px-1.5 rounded-lg transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <TechIcon name={skill.name} />
-                      <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200 group-hover/item:text-black dark:group-hover/item:text-white transition-colors">
-                        {skill.name}
-                      </span>
-                    </div>
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 group-hover/item:bg-amber-500 group-hover/item:scale-125 transition-all" />
-                  </div>
-                ))}
+                {mobileCard.skills.map(renderSkillRow)}
               </div>
             </motion.div>
           )}
@@ -337,7 +367,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => setFocusedDomain(focusedDomain === '03' ? 'ALL' : '03')}
+              onClick={() => handleSelectDomain(focusedDomain === '03' ? 'ALL' : '03')}
               className={`${getCardStyle('03')} cursor-pointer`}
             >
               <div className="flex items-center justify-between pb-3.5 border-b border-neutral-200 dark:border-white/10">
@@ -348,20 +378,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               </div>
 
               <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
-                {backendCard.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group/item flex items-center justify-between py-3 select-none hover:bg-neutral-100/70 dark:hover:bg-white/5 px-1.5 rounded-lg transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <TechIcon name={skill.name} />
-                      <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200 group-hover/item:text-black dark:group-hover/item:text-white transition-colors">
-                        {skill.name}
-                      </span>
-                    </div>
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 group-hover/item:bg-amber-500 group-hover/item:scale-125 transition-all" />
-                  </div>
-                ))}
+                {backendCard.skills.map(renderSkillRow)}
               </div>
             </motion.div>
           )}
@@ -373,7 +390,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => setFocusedDomain(focusedDomain === '04' ? 'ALL' : '04')}
+              onClick={() => handleSelectDomain(focusedDomain === '04' ? 'ALL' : '04')}
               className={`lg:col-span-1 ${getCardStyle('04')} cursor-pointer`}
             >
               <div className="flex items-center justify-between pb-3.5 border-b border-neutral-200 dark:border-white/10">
@@ -384,20 +401,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               </div>
 
               <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
-                {iotCard.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="group/item flex items-center justify-between py-3 select-none hover:bg-neutral-100/70 dark:hover:bg-white/5 px-1.5 rounded-lg transition-colors"
-                  >
-                    <div className="flex items-center gap-3">
-                      <TechIcon name={skill.name} />
-                      <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200 group-hover/item:text-black dark:group-hover/item:text-white transition-colors">
-                        {skill.name}
-                      </span>
-                    </div>
-                    <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 group-hover/item:bg-amber-500 group-hover/item:scale-125 transition-all" />
-                  </div>
-                ))}
+                {iotCard.skills.map(renderSkillRow)}
               </div>
             </motion.div>
           )}
@@ -409,7 +413,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              onClick={() => setFocusedDomain(focusedDomain === '05' ? 'ALL' : '05')}
+              onClick={() => handleSelectDomain(focusedDomain === '05' ? 'ALL' : '05')}
               className={`md:col-span-2 lg:col-span-2 ${getCardStyle('05')} cursor-pointer`}
             >
               <div className="flex items-center justify-between pb-3.5 border-b border-neutral-200 dark:border-white/10">
@@ -421,37 +425,11 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
                 <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
-                  {toolsLeft.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="group/item flex items-center justify-between py-3 select-none hover:bg-neutral-100/70 dark:hover:bg-white/5 px-1.5 rounded-lg transition-colors"
-                    >
-                      <div className="flex items-center gap-3">
-                        <TechIcon name={skill.name} />
-                        <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200 group-hover/item:text-black dark:group-hover/item:text-white transition-colors">
-                          {skill.name}
-                        </span>
-                      </div>
-                      <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 group-hover/item:bg-amber-500 group-hover/item:scale-125 transition-all" />
-                    </div>
-                  ))}
+                  {toolsLeft.map(renderSkillRow)}
                 </div>
 
                 <div className="divide-y divide-neutral-200/70 dark:divide-white/10">
-                  {toolsRight.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="group/item flex items-center justify-between py-3 select-none hover:bg-neutral-100/70 dark:hover:bg-white/5 px-1.5 rounded-lg transition-colors"
-                    >
-                      <div className="flex items-center gap-3">
-                        <TechIcon name={skill.name} />
-                        <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200 group-hover/item:text-black dark:group-hover/item:text-white transition-colors">
-                          {skill.name}
-                        </span>
-                      </div>
-                      <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-600 group-hover/item:bg-amber-500 group-hover/item:scale-125 transition-all" />
-                    </div>
-                  ))}
+                  {toolsRight.map(renderSkillRow)}
                 </div>
               </div>
             </motion.div>

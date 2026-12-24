@@ -56,16 +56,17 @@ Card surfaces: `ink-panel` (dark) and `#FFFFFF` (light), with `border-neutral-20
 
 ## 6. Sections
 
-1. **Hero** — 3-column editorial strip, giant wordmark with masked reveal, pointer-parallax node field, domain pills, `01` index.
+0. **Opening Monogram (`MonogramIntroStage`)** — unhurried scroll-driven SVG stroke trace of Prinaldi's 3-path geometric `P` logo with spring inertia, Warm Amber cursor ignition, expanding corner-bracket frame, and zoom-through hook seamlessly revealing the Hero (includes `Enter Direct` button and skips cleanly under `prefers-reduced-motion`).
+1. **Hero** — full-bleed warm grainy WebGL smoke atmosphere (`HeroAtmosphere`), obsidian editorial signature plate with amber tick, 3-line kinetic headline pairing Space Grotesk with Instrument Serif italic, grounded project subcopy, tactile dual CTAs, curated 4-channel action row, and an edge-faded stack/artifact marquee anchored beside the `01` corner bracket. Navbar stays tucked during the monogram trace, sits transparent above the Hero, and transitions into a detached floating rounded bar as the `About` curtain rises.
 2. **About** — competency pills, portrait print developing inside an always-dark panel, 3-line statement, field notes, academic credential box.
-3. **Skills** — asymmetric 5-card matrix with domain tabs.
-4. **Projects** — perimeter gallery, search + category pills with a sliding `layoutId` indicator, filtered project cards, explicit empty state.
+3. **Skills** — interactive tilted-squircle `TechToolDock` (spring magnification/push + project context readout) linked to the asymmetric 5-card matrix and domain tabs.
+4. **Projects** — interactive WebGL/OGL `CircularProjectGallery` showcasing 8 real production screenshots with wave distortion and click-to-inspect jumping, followed by a theme-aware search + category filter bar with a sliding `layoutId` indicator, detailed project cards, and explicit empty state.
 5. **Organizations** — framed HIMA TI card with role history and numbered programs.
 6. **Contact** — availability card, copyable email, Web3Forms inquiry form with idle/loading/error/success states, 4-column archive footer.
 
 ## 7. Motion
 
-Masked wordmark reveal, pointer depth parallax, portrait developing in 3D, `layoutId` pill slides, and the sticky curtain transition. Every motion is triggered by user action or a single scroll entry (`once`). No decorative infinite loops; the Hero node field parks its requestAnimationFrame loop once easing converges and is desktop-only.
+Slow domain-warped atmospheric smoke shader with film grain, kinetic middle-line headline swap, edge-faded proof marquee (pauses on hover), portrait developing in 3D, interactive spring `TechToolDock` (parks on convergence), curved WebGL `CircularProjectGallery` (pauses off-screen), `layoutId` pill slides, floating navbar transition, and the sticky curtain transition. Continuous animations pause automatically via `IntersectionObserver` / `visibilitychange` when off-screen and respect `prefers-reduced-motion`.
 
 ## 8. Interaction rules
 

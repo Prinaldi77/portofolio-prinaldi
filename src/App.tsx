@@ -4,6 +4,7 @@ import { localizedPortfolioData } from './data/portfolioData';
 import { supabase, isSupabaseConfigured } from './lib/supabase';
 import Navbar from './components/Navbar';
 import BottomBar from './components/BottomBar';
+import MonogramIntroStage from './components/MonogramIntroStage';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
 import SkillsSection from './components/SkillsSection';
@@ -16,6 +17,7 @@ export const App: React.FC = () => {
   const [lang, setLang] = useState<Language>('id');
   const [isGuestbookOpen, setIsGuestbookOpen] = useState(false);
   const [signatureCount, setSignatureCount] = useState(0);
+  const [openingPhase, setOpeningPhase] = useState<'intro' | 'hero' | 'curtain'>('intro');
   const curtainRef = useRef<HTMLDivElement>(null);
 
   const currentData = localizedPortfolioData[lang];
@@ -70,21 +72,34 @@ export const App: React.FC = () => {
 
   return (
     <div className="bg-paper dark:bg-ink canvas-grid text-black dark:text-white font-sans antialiased selection:bg-amber-500 selection:text-black transition-colors duration-200">
-      {/* 1. Floating Pill Sticky Navbar */}
+      {/* 1. Floating Pill Sticky Navbar (hidden during monogram trace, transparent on Hero, floating card on curtain) */}
       <Navbar
         currentLang={lang}
         onToggleLang={(newLang) => setLang(newLang)}
         onOpenGuestbook={() => setIsGuestbookOpen(true)}
         resumeUrl={profile.resumeUrl}
+        openingPhase={openingPhase}
       />
 
-      {/* 2. Main Content with Sticky Curtain Transition (Animation 5) */}
+      {/* 2. Main Content: Scroll-Driven Monogram Trace -> Hero Hook -> Rising Curtain */}
       <main className="relative">
-        {/* BAGIAN [01] — Layered Wordmark & Floating Cards Hero */}
-        <Hero personalInfo={profile} currentLang={lang} />
+        {/* BAGIAN [00 -> 01] — Scroll-Driven Signature Monogram Trace into Atmospheric Hero */}
+        <MonogramIntroStage
+          currentLang={lang}
+          onPhaseChange={setOpeningPhase}
+        >
+          <Hero
+            personalInfo={profile}
+            currentLang={lang}
+            onOpenGuestbook={() => setIsGuestbookOpen(true)}
+          />
+        </MonogramIntroStage>
 
         {/* Rising Curtain Card Container (BAGIAN [02] s/d [06]) */}
-        <div ref={curtainRef} className="relative z-10 bg-paper dark:bg-ink canvas-grid rounded-t-[36px] shadow-[0_-18px_44px_rgba(20,18,16,0.12)] dark:shadow-[0_-20px_50px_rgba(0,0,0,0.45)] border-t border-neutral-200 dark:border-white/15 min-h-screen">
+        <div
+          ref={curtainRef}
+          className="relative z-10 lg:-mt-[100dvh] bg-paper dark:bg-ink canvas-grid rounded-t-[36px] shadow-[0_-18px_44px_rgba(20,18,16,0.12)] dark:shadow-[0_-20px_50px_rgba(0,0,0,0.45)] border-t border-neutral-200 dark:border-white/15 min-h-screen"
+        >
           {/* BAGIAN [02] — Portrait Statement & Field Notes */}
           <AboutSection
             personalInfo={profile}
@@ -124,6 +139,7 @@ export const App: React.FC = () => {
         location={profile.locationCity}
         signatureCount={signatureCount}
         currentLang={lang}
+        openingPhase={openingPhase}
         onOpenGuestbook={() => setIsGuestbookOpen(true)}
       />
 

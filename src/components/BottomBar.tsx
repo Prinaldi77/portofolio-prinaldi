@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { BookOpen, ArrowUp, MapPin, Calendar } from 'lucide-react';
 import type { Language } from '../types/portfolio';
 
@@ -6,6 +6,7 @@ interface BottomBarProps {
   location?: string;
   signatureCount?: number;
   currentLang?: Language;
+  openingPhase?: 'intro' | 'hero' | 'curtain';
   onOpenGuestbook: () => void;
 }
 
@@ -15,19 +16,10 @@ export const BottomBar: React.FC<BottomBarProps> = ({
   location = 'BANDUNG, ID',
   signatureCount = 0,
   currentLang = 'en',
+  openingPhase = 'curtain',
   onOpenGuestbook,
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      // Show persistent bottom bar after scrolling past the Hero section's own bottom bar
-      setIsVisible(window.scrollY > 150);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const isVisible = openingPhase === 'curtain';
 
   const locale = currentLang === 'id' ? 'id-ID' : 'en-US';
   const formattedDate = SESSION_DATE.toLocaleDateString(locale, {
