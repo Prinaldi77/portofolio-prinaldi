@@ -107,9 +107,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div
-        className={`mx-auto transition-all duration-500 ${
+        className={`mx-auto transition-all duration-300 ${
           isElevated
-            ? 'max-w-6xl rounded-2xl bg-paper/88 dark:bg-ink/88 backdrop-blur-xl border border-neutral-200/90 dark:border-white/12 shadow-[0_10px_30px_rgba(20,18,16,0.08)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.48)] px-4 sm:px-5'
+            ? 'max-w-6xl rounded-2xl bg-paper/90 dark:bg-ink/90 backdrop-blur-xl border border-neutral-200/90 dark:border-white/15 shadow-[0_10px_30px_rgba(20,18,16,0.08)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.48)] px-4 sm:px-5'
             : 'max-w-7xl rounded-none bg-transparent border border-transparent px-4 sm:px-6 lg:px-8'
         }`}
       >

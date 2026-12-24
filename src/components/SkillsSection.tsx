@@ -75,6 +75,13 @@ const TechIcon: React.FC<{ name: string }> = ({ name }) => {
           N
         </div>
       );
+    case 'Laravel':
+      return (
+        <svg className={iconClass} viewBox="0 0 24 24" fill="none" stroke="#FF2D20" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m4 7 4-2 4 2v5l4-2 4 2v5l-4 2-4-2-4 2-4-2V7Z" />
+          <path d="M4 7l4 2 4-2M8 9v8M12 12l4 2 4-2M16 14v5" />
+        </svg>
+      );
     case 'PHP':
       return (
         <div className="px-1 py-0.5 rounded-[3px] bg-[#777BB4] text-[8px] font-black text-white select-none shrink-0 leading-none tracking-tighter">

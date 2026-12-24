@@ -28,13 +28,14 @@ const ROTATING_PHRASES: Record<Language, readonly string[]> = {
 
 const MARQUEE_ITEMS: readonly { index: string; label: string; detail: string }[] = [
   { index: '01', label: 'Next.js', detail: 'App Router' },
-  { index: '02', label: 'Node.js', detail: 'REST API' },
-  { index: '03', label: 'Supabase', detail: 'Postgres' },
+  { index: '02', label: 'Laravel 13', detail: 'Inertia & React' },
+  { index: '03', label: 'Supabase', detail: 'Postgres RBAC' },
   { index: '04', label: 'Flutter', detail: 'SQLite Drift' },
-  { index: '05', label: 'AGP', detail: 'Live Scoreboard' },
-  { index: '06', label: 'Photobooth', detail: 'iPad & QR' },
-  { index: '07', label: 'DompetKu', detail: 'Offline Ledger' },
-  { index: '08', label: 'ESP32', detail: 'Embedded C++' },
+  { index: '05', label: 'KIRANI AGP', detail: 'Live Scoreboard' },
+  { index: '06', label: 'SIMINV', detail: 'QR Inventory' },
+  { index: '07', label: 'Pramuka QR', detail: 'HMAC-SHA256' },
+  { index: '08', label: 'Photobooth', detail: 'iPad & Gesture' },
+  { index: '09', label: 'DompetKu', detail: 'Offline Ledger' },
 ];
 
 const GithubMark: React.FC<{ className?: string }> = ({ className }) => (
@@ -125,7 +126,7 @@ export const Hero: React.FC<HeroProps> = ({
           </span>
           <span aria-hidden="true" className="hidden sm:inline text-neutral-500">·</span>
           <span className="hidden sm:inline font-mono text-[11px] font-semibold text-amber-400">
-            {isId ? '04 Sistem' : '04 Systems'}
+            {isId ? '05 Sistem' : '05 Systems'}
           </span>
         </motion.a>
 
@@ -207,8 +208,8 @@ export const Hero: React.FC<HeroProps> = ({
           className="mt-4 sm:mt-5 max-w-xl mx-auto text-sm sm:text-[15.5px] lg:text-base leading-[1.58] text-neutral-700 dark:text-neutral-300 font-normal"
         >
           {isId
-            ? 'Dari live scoreboard perlombaan AGP, photobooth web iPad via QR, hingga aplikasi keuangan Android offline-first — dirancang modular dengan Next.js, Node.js, Supabase, dan Flutter.'
-            : 'From live-scoring competition platforms and QR-powered iPad web photobooths to offline-first Android finance ledgers — engineered with Next.js, Node.js, Supabase, and Flutter.'}
+            ? 'Dari KIRANI AGP, inventaris SIMINV Laravel 13, presensi QR rotasi HMAC-SHA256, photobooth iPad gestur 5 jari, hingga DompetKu offline-first — dibangun modular untuk produksi nyata.'
+            : 'From KIRANI AGP, Laravel 13 SIMINV inventory, 60s rotating HMAC-SHA256 QR attendance, and gesture-triggered iPad photobooths to offline-first DompetKu — engineered for real production.'}
         </motion.p>
 
         {/* 4. Primary & Secondary CTA Row */}

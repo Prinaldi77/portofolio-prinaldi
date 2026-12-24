@@ -67,6 +67,10 @@ export interface Project {
   tags: string[];
   imageUrl: string;
   imageAlt?: string;
+  secondaryImageUrl?: string;
+  highlight?: string;
+  visualMode?: 'browser' | 'device';
+  displayUrl?: string;
   demoUrl?: string;
   caseStudyUrl?: string;
   githubUrl?: string;

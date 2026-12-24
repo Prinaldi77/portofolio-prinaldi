@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -10,6 +11,10 @@ import {
   Smartphone,
   Sparkles,
   FolderSearch,
+  Maximize2,
+  ShieldCheck,
+  Monitor,
+  Layers,
 } from 'lucide-react';
 import type { Project, Language } from '../types/portfolio';
 import SectionHeader from './SectionHeader';
@@ -29,6 +34,22 @@ interface ProjectsSectionProps {
 
 type CategoryFilter = 'ALL' | 'WEB' | 'MOBILE' | 'COMMERCIAL';
 
+const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
+  <svg className={`${className} fill-current`} viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+    />
+  </svg>
+);
+
+const CornerIndexBadge: React.FC<{ index: string }> = ({ index }) => (
+  <span className="relative px-2 py-0.5 font-mono text-[10px] font-bold text-[#141210] dark:text-[#F4F1EA] before:absolute before:left-0 before:top-0 before:h-2 before:w-2 before:border-l-2 before:border-t-2 before:border-amber-600 dark:before:border-amber-500 after:absolute after:bottom-0 after:right-0 after:h-2 after:w-2 after:border-b-2 after:border-r-2 after:border-amber-600 dark:after:border-amber-500 shrink-0">
+    {index}
+  </span>
+);
+
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   projects = [],
   currentLang = 'id',
@@ -37,6 +58,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null);
+  const [lightboxProject, setLightboxProject] = useState<Project | null>(null);
+  const [lightboxVariant, setLightboxVariant] = useState<'primary' | 'secondary'>('primary');
   const highlightTimerRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -46,6 +69,29 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       }
     };
   }, []);
+
+  // Lock body scroll & bind Escape key when Lightbox modal is open
+  useEffect(() => {
+    if (!lightboxProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxProject(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxProject]);
+
+  const openLightbox = (project: Project, variant: 'primary' | 'secondary' = 'primary') => {
+    setLightboxVariant(variant);
+    setLightboxProject(project);
+  };
 
   const filterOptions: { id: CategoryFilter; label: string; icon: React.ReactNode }[] = [
     {
@@ -70,88 +116,98 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     },
   ];
 
-  // Curated 8 real production screenshots & mockups from /public/projects/
+  // 9 collaborated slides mixing fresh live production captures & device mockups across all 5 projects
   const galleryItems: readonly GallerySlideItem[] = useMemo(
     () => [
+      {
+        id: 'slide-agp-live',
+        projectId: 'project-1',
+        image: '/projects/live-kirani-agp.png',
+        title: 'KIRANI AGP (Live)',
+        subtitle: isId
+          ? 'Portal produksi kiraniagp.my.id — RBAC 3 role & OWASP Grade A+'
+          : 'Live production portal at kiraniagp.my.id — 3-role RBAC & OWASP Grade A+',
+        category: 'OWASP A+ · RBAC',
+      },
+      {
+        id: 'slide-siminv-mockup',
+        projectId: 'project-2',
+        image: '/projects/mockup-siminv.png',
+        title: 'SIMINV · SMPN 2 Katapang',
+        subtitle: isId
+          ? 'Inventaris & sirkulasi barang (Laravel 13 · Inertia · React 19 · PostgreSQL)'
+          : 'Asset inventory & borrowing platform (Laravel 13 · Inertia · React 19 · PostgreSQL)',
+        category: 'LARAVEL 13 · QR KIR',
+      },
+      {
+        id: 'slide-pramuka-live',
+        projectId: 'project-3',
+        image: '/projects/live-pramuka-katapang.png',
+        title: 'Pramuka Katapang (Live)',
+        subtitle: isId
+          ? 'Next.js 15 + presensi Rotating QR Code HMAC-SHA256 tiap 60 detik'
+          : 'Next.js 15 portal with 60s rotating HMAC-SHA256 QR attendance',
+        category: 'HMAC-SHA256 60s QR',
+      },
+      {
+        id: 'slide-photobooth-live',
+        projectId: 'project-4',
+        image: '/projects/live-photobooth-karta.png',
+        title: 'Photobooth Karta (Live)',
+        subtitle: isId
+          ? 'Kios web iPad HUT RI 81 dengan gestur 5 jari aktif & unduh instan via QR'
+          : 'iPad web kiosk for HUT RI 81 with 5-finger gesture trigger & QR delivery',
+        category: '5-FINGER GESTURE',
+      },
+      {
+        id: 'slide-dompetku-hero',
+        projectId: 'project-5',
+        image: '/projects/dompetku-portfolio-hero-mobile.png',
+        title: 'DompetKu Mobile',
+        subtitle: isId
+          ? 'Keuangan Android offline-first berbasis SQLite Drift ledger & biometrik'
+          : 'Offline-first Android finance ledger with Drift SQLite & biometrics',
+        category: 'OFFLINE-FIRST',
+      },
       {
         id: 'slide-agp-mockup',
         projectId: 'project-1',
         image: '/projects/mockup-agp.jpg',
-        title: 'AGP Live Scoreboard',
+        title: 'AGP · Device Mockup',
         subtitle: isId
-          ? 'Sistem informasi lomba & papan skor real-time (Next.js · Node.js · Supabase)'
-          : 'Real-time competition scoring & recapitulation platform (Next.js · Node.js · Supabase)',
-        category: isId ? 'WEB FULL-STACK' : 'FULL-STACK WEB',
-      },
-      {
-        id: 'slide-dompetku-hero',
-        projectId: 'project-4',
-        image: '/projects/dompetku-portfolio-hero-mobile.png',
-        title: 'DompetKu Mobile',
-        subtitle: isId
-          ? 'Aplikasi keuangan Android offline-first berbasis SQLite ledger & biometrik'
-          : 'Offline-first Android personal finance ledger with SQLite Drift & biometrics',
-        category: isId ? 'MOBILE FLUTTER' : 'FLUTTER MOBILE',
-      },
-      {
-        id: 'slide-photobooth-mockup',
-        projectId: 'project-3',
-        image: '/projects/mockup-photobooth.jpg',
-        title: 'Photobooth Karta',
-        subtitle: isId
-          ? 'Aplikasi web photobooth komersial iPad dengan unduh instan via QR Code'
-          : 'Commercial iPad web photobooth with custom frames & instant QR download',
-        category: isId ? 'WEB KOMERSIAL' : 'COMMERCIAL WEB',
-      },
-      {
-        id: 'slide-katapang-mockup',
-        projectId: 'project-2',
-        image: '/projects/mockup-katapang.jpg',
-        title: 'Pramuka SMPN 2 Katapang',
-        subtitle: isId
-          ? 'Portal informasi pangkalan gugus depan berbasis murni Node.js & MySQL'
-          : 'Institutional scout portal engineered with pure Node.js, Express & MySQL',
-        category: isId ? 'PORTAL WEB' : 'WEB PORTAL',
-      },
-      {
-        id: 'slide-agp-ui',
-        projectId: 'project-1',
-        image: '/projects/rekapitulasiagp.png',
-        title: isId ? 'Panel Rekapitulasi AGP' : 'AGP Judge Recap UI',
-        subtitle: isId
-          ? 'Antarmuka rekap penilaian juri lintas mata lomba secara terstruktur'
-          : 'Structured judge recapitulation view across multi-category competitions',
-        category: isId ? 'WEB FULL-STACK' : 'FULL-STACK WEB',
+          ? 'Pratinjau responsif live scoreboard di laptop & ponsel panitia'
+          : 'Responsive live scoreboard preview across desktop and mobile devices',
+        category: 'WEB FULL-STACK',
       },
       {
         id: 'slide-dompetku-screens',
-        projectId: 'project-4',
+        projectId: 'project-5',
         image: '/projects/dompetku-portfolio-screens_1793185652419_7756188a.png',
-        title: isId ? 'DompetKu · Alur Layar' : 'DompetKu · App Screens',
+        title: 'DompetKu · Alur Layar',
         subtitle: isId
-          ? 'Kunci PIN + sidik jari, backup file integritas, dan rincian kategori'
-          : 'PIN + fingerprint lock, integrity-checked file backups, and category breakdown',
-        category: isId ? 'MOBILE FLUTTER' : 'FLUTTER MOBILE',
+          ? 'Kunci PIN + sidik jari, rincian kategori, dan backup file berintegritas'
+          : 'PIN + biometric lock, category analytics, and integrity-checked backups',
+        category: 'FLUTTER / M3',
       },
       {
-        id: 'slide-photobooth-ui',
+        id: 'slide-photobooth-mockup',
+        projectId: 'project-4',
+        image: '/projects/mockup-photobooth.jpg',
+        title: 'Photobooth · Mockup',
+        subtitle: isId
+          ? 'Pemilihan bingkai tematik & pengiriman strip foto langsung ke galeri ponsel'
+          : 'Thematic frame selector and instant photo strip delivery via QR scan',
+        category: 'WEB KOMERSIAL',
+      },
+      {
+        id: 'slide-katapang-mockup',
         projectId: 'project-3',
-        image: '/projects/photoboothkarta.png',
-        title: isId ? 'Photobooth · Bingkai & QR' : 'Photobooth · Frames & QR',
+        image: '/projects/mockup-katapang.jpg',
+        title: 'Katapang · Mockup',
         subtitle: isId
-          ? 'Pemilihan bingkai tematik HUT RI dan pengiriman hasil langsung ke ponsel'
-          : 'Thematic event frame selector and direct mobile delivery via QR scan',
-        category: isId ? 'WEB KOMERSIAL' : 'COMMERCIAL WEB',
-      },
-      {
-        id: 'slide-katapang-ui',
-        projectId: 'project-2',
-        image: '/projects/sisteminformasipramuka2katapang.png',
-        title: isId ? 'Arsip Portal Katapang' : 'Katapang Portal UI',
-        subtitle: isId
-          ? 'Publikasi jadwal kegiatan rutin dan galeri dokumentasi kepramukaan'
-          : 'Routine schedule publications and scout documentation gallery archive',
-        category: isId ? 'PORTAL WEB' : 'WEB PORTAL',
+          ? 'Arsip jadwal kegiatan rutin & sistem presensi berbasis browser mobile'
+          : 'Scout activity portal and mobile browser QR scanner mockup',
+        category: 'PORTAL WEB',
       },
     ],
     [isId]
@@ -166,7 +222,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       const matchesCategory =
         activeFilter === 'ALL' ||
         (activeFilter === 'MOBILE' &&
-          (catUpper.includes('MOBILE') || project.tags.some((t) => t.toLowerCase().includes('flutter')))) ||
+          (catUpper.includes('MOBILE') ||
+            project.tags.some((t) => t.toLowerCase().includes('flutter')))) ||
         (activeFilter === 'COMMERCIAL' &&
           (catUpper.includes('KOMERSIAL') ||
             catUpper.includes('COMMERCIAL') ||
@@ -183,6 +240,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         project.title.toLowerCase().includes(q) ||
         project.description.toLowerCase().includes(q) ||
         project.category.toLowerCase().includes(q) ||
+        (project.highlight?.toLowerCase().includes(q) ?? false) ||
         project.tags.some((t) => t.toLowerCase().includes(q));
 
       return matchesCategory && matchesSearch;
@@ -215,6 +273,142 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     });
   };
 
+  const showFlagshipSpread =
+    activeFilter === 'ALL' && !searchQuery.trim() && filteredProjects.length > 0;
+  const flagshipProject = showFlagshipSpread ? filteredProjects[0] : null;
+  const gridProjects = showFlagshipSpread ? filteredProjects.slice(1) : filteredProjects;
+
+  const renderShowcaseFrame = (
+    project: Project,
+    formattedIndex: string,
+    isFlagship: boolean
+  ) => {
+    const isBrowser = project.visualMode === 'browser';
+
+    return (
+      <div
+        className={`relative flex flex-col overflow-hidden bg-neutral-100 dark:bg-ink-inset border-b border-neutral-200 dark:border-white/10 ${
+          isFlagship ? 'lg:border-b-0 lg:border-r h-full' : ''
+        }`}
+      >
+        {/* Unified Editorial Frame Bar (Browser Chrome OR Device Stage Header) */}
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-neutral-200/80 dark:border-white/10 bg-white/80 dark:bg-ink-deep/90 select-none shrink-0">
+          {isBrowser ? (
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-white/20" />
+                <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-white/20" />
+                <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-white/20" />
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-neutral-100 dark:bg-ink-raised border border-neutral-200 dark:border-white/10 min-w-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span className="font-mono text-[10px] font-semibold text-neutral-700 dark:text-bone truncate">
+                  {project.displayUrl || 'live'}
+                </span>
+              </div>
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-2 min-w-0">
+              <Monitor className="w-3.5 h-3.5 text-amber-600 dark:text-amber-500 shrink-0" />
+              <span className="font-mono text-[10px] font-bold tracking-[0.06em] uppercase text-neutral-700 dark:text-bone truncate">
+                {project.highlight || project.category}
+              </span>
+            </div>
+          )}
+
+          <div className="flex items-center gap-2 shrink-0">
+            {project.secondaryImageUrl && (
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-ink-raised border border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-bone font-mono text-[9.5px] font-semibold">
+                <Layers className="w-2.5 h-2.5 text-amber-600 dark:text-amber-400" />
+                <span>{isId ? '2 view' : '2 views'}</span>
+              </span>
+            )}
+            {project.demoUrl && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600/10 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-mono text-[9.5px] font-bold uppercase tracking-wider">
+                LIVE
+              </span>
+            )}
+            <CornerIndexBadge index={formattedIndex} />
+          </div>
+        </div>
+
+        {/* Clickable Image Stage with Zoom Trigger */}
+        <button
+          type="button"
+          onClick={() => openLightbox(project, 'primary')}
+          aria-label={
+            isId
+              ? `Perbesar pratinjau ${project.title}`
+              : `Inspect preview for ${project.title}`
+          }
+          className={`group/img relative w-full block overflow-hidden text-left cursor-zoom-in focus-visible:outline-none ${
+            isFlagship ? 'aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[340px]' : 'aspect-[16/10]'
+          }`}
+        >
+          <img
+            src={project.imageUrl}
+            alt={project.imageAlt ?? project.title}
+            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/img:scale-[1.03]"
+            loading="lazy"
+            decoding="async"
+          />
+
+          {/* Subtle bottom vignette on hover + Zoom pill */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity duration-300" />
+
+          <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#100E0C]/85 backdrop-blur-md border border-white/20 text-[#F4F1EA] font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] opacity-0 translate-y-1 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-300">
+            <Maximize2 className="w-3 h-3 text-amber-400" />
+            <span>{isId ? 'Perbesar' : 'Zoom'}</span>
+          </span>
+        </button>
+      </div>
+    );
+  };
+
+  const renderProjectActions = (project: Project) => (
+    <div className="mt-6 flex flex-wrap items-center gap-2.5">
+      {project.demoUrl && (
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-4 sm:px-5 min-h-[42px] rounded-full bg-black text-white dark:bg-white dark:text-black font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] hover:opacity-90 transition-opacity"
+        >
+          <span>{isId ? 'Lihat Demo' : 'Live Demo'}</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>
+      )}
+
+      {project.githubUrl && (
+        <a
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-flex items-center gap-2 px-4 sm:px-5 min-h-[42px] rounded-full font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+            project.demoUrl
+              ? 'border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised text-[#141210] dark:text-[#F4F1EA] hover:border-black dark:hover:border-white'
+              : 'bg-black text-white dark:bg-white dark:text-black hover:opacity-90'
+          }`}
+        >
+          <GithubIcon />
+          <span>{isId ? 'Repositori GitHub' : 'GitHub Repo'}</span>
+        </a>
+      )}
+
+      {project.caseStudyUrl && project.caseStudyUrl !== project.githubUrl && (
+        <a
+          href={project.caseStudyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-4 min-h-[42px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised text-[#141210] dark:text-[#F4F1EA] font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] hover:border-amber-600 dark:hover:border-amber-500 transition-colors"
+        >
+          <span>{isId ? 'Dokumentasi' : 'Docs / PRD'}</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
+      )}
+    </div>
+  );
+
   return (
     <section
       id="projects"
@@ -234,20 +428,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
             <SectionLabel className="mb-2">
-              {projects.length} {isId ? 'sistem terdokumentasi · 08 layar nyata' : 'documented systems · 08 live captures'}
+              {String(projects.length).padStart(2, '0')}{' '}
+              {isId
+                ? 'sistem terdokumentasi · live & mockup'
+                : 'documented systems · live & mockups'}
             </SectionLabel>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black dark:text-white leading-[1.06]">
               {isId ? 'EKSPLORASI KARYA & REKAYASA' : 'SELECTED SYSTEMS & ARCHIVE'}
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 font-normal max-w-xl">
+            <p className="mt-2 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 font-normal max-w-2xl">
               {isId
-                ? 'Jelajahi tangkapan layar proyek nyata melalui galeri 3D melengkung, lalu saring dokumentasi arsitekturnya di bawah.'
-                : 'Browse real shipped captures through the curved 3D archive, then filter architectural case studies below.'}
+                ? 'Kolaborasi tangkapan layar produksi langsung dan mockup perangkat dari 5 proyek utama di GitHub — lengkap dengan tautan live demo, dokumentasi arsitektur, dan zoom pratinjau.'
+                : 'A curated mix of fresh live production captures and device mockups across 5 flagship GitHub systems — complete with live demos, architecture docs, and fullscreen preview.'}
             </p>
           </div>
         </div>
 
-        {/* Interactive Curved 3D WebGL Gallery of Real Project Captures */}
+        {/* Interactive Curved 3D WebGL Gallery */}
         <CircularProjectGallery
           items={galleryItems}
           currentLang={currentLang}
@@ -255,7 +452,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         />
 
         {/* Theme-Aware Search & Sliding Category Filter Control Bar */}
-        <div className="mb-14 sm:mb-16 p-4 sm:p-5 rounded-3xl border border-neutral-200 dark:border-white/15 bg-white/85 dark:bg-ink-panel flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 transition-colors">
+        <div className="mb-12 sm:mb-14 p-4 sm:p-5 rounded-3xl border border-neutral-200 dark:border-white/15 bg-white/85 dark:bg-ink-panel flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 transition-colors">
           {/* Search Input */}
           <div className="flex-1 flex items-center gap-2 px-4 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-50 dark:bg-ink-inset focus-within:border-amber-600 dark:focus-within:border-amber-500 transition-colors">
             <Search className="w-4 h-4 text-neutral-500 dark:text-neutral-400 shrink-0" />
@@ -266,8 +463,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               aria-label={isId ? 'Cari proyek atau teknologi' : 'Search projects or stack'}
               placeholder={
                 isId
-                  ? 'Cari proyek atau stack (mis. Next.js, Flutter, AGP)...'
-                  : 'Search project or stack (e.g. Next.js, Flutter, AGP)...'
+                  ? 'Cari proyek atau stack (mis. Laravel, OWASP, QR, Flutter)...'
+                  : 'Search project or stack (e.g. Laravel, OWASP, QR, Flutter)...'
               }
               className="w-full bg-transparent text-xs sm:text-sm font-mono text-[#141210] dark:text-[#F4F1EA] placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none py-2"
             />
@@ -282,7 +479,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               </button>
             )}
             <span className="font-mono text-[11px] font-bold text-amber-600 dark:text-amber-500 shrink-0">
-              {String(filteredProjects.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+              {String(filteredProjects.length).padStart(2, '0')} /{' '}
+              {String(projects.length).padStart(2, '0')}
             </span>
           </div>
 
@@ -324,9 +522,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           </div>
         </div>
 
-        {/* Detailed Project List Anchor */}
+        {/* Redesigned Editorial Case-Study Bento Grid */}
         <div id="project-list-anchor" className="scroll-mt-28">
-          {/* Empty State when filter/search returns no matches (R-27) */}
           {filteredProjects.length === 0 ? (
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -353,161 +550,295 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               </button>
             </motion.div>
           ) : (
-            <div className="space-y-16 sm:space-y-24">
-              <AnimatePresence mode="popLayout">
-                {filteredProjects.map((project, index) => {
-                  const isEven = index % 2 === 1;
-                  const isHighlighted = highlightedProjectId === project.id;
-                  const formattedIndex = String(index + 1).padStart(2, '0');
-                  const techString = project.tags.join(' · ');
+            <div className="space-y-7">
+              {/* 1. Full-Width 12-Column Flagship Case Spread (Default ALL View) */}
+              {flagshipProject && (
+                <motion.article
+                  id={`project-card-${flagshipProject.id}`}
+                  layout="position"
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className={`grid grid-cols-1 lg:grid-cols-12 rounded-[28px] overflow-hidden border bg-white dark:bg-ink-panel transition-all duration-300 scroll-mt-28 ${
+                    highlightedProjectId === flagshipProject.id
+                      ? 'border-amber-500 ring-2 ring-amber-500/45'
+                      : 'border-neutral-200 dark:border-white/15 hover:border-black dark:hover:border-white/40'
+                  }`}
+                >
+                  <div className="lg:col-span-7">
+                    {renderShowcaseFrame(flagshipProject, '01', true)}
+                  </div>
 
-                  return (
-                    <motion.article
-                      id={`project-card-${project.id}`}
-                      key={project.id || index}
-                      layout="position"
-                      initial={{ opacity: 0, y: 28 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center scroll-mt-28"
-                    >
-                      {/* Mockup Container */}
-                      <div
-                        className={`lg:col-span-7 ${
-                          isEven ? 'lg:order-2' : 'lg:order-1'
-                        }`}
-                      >
-                        <div
-                          className={`relative group rounded-3xl border bg-neutral-100 dark:bg-ink-panel p-4 sm:p-6 overflow-hidden transition-all duration-300 ${
-                            isHighlighted
-                              ? 'border-amber-500 ring-2 ring-amber-500/45'
-                              : 'border-neutral-200 dark:border-white/15 hover:border-black dark:hover:border-white/40'
-                          }`}
-                        >
-                          {/* Top bar metadata */}
-                          <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-200 dark:border-white/10 select-none">
-                            <div className="flex items-center gap-1.5">
-                              <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-neutral-300 dark:bg-neutral-700" />
-                            </div>
-                            <span className="font-sans text-[10px] font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.12em]">
-                              {project.category}
-                            </span>
-                          </div>
-
-                          {/* Mockup Preview Image */}
-                          <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-paper dark:bg-ink border border-neutral-200 dark:border-white/10">
-                            <img
-                              src={project.imageUrl}
-                              alt={project.imageAlt ?? project.title}
-                              className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </div>
-                        </div>
+                  <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2 mb-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-600/10 dark:bg-amber-500/15 border border-amber-600/20 dark:border-amber-500/25 font-mono text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-[0.06em]">
+                          <ShieldCheck className="w-3 h-3" />
+                          <span>{flagshipProject.highlight || (isId ? 'UTAMA' : 'FLAGSHIP')}</span>
+                        </span>
+                        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-neutral-600 dark:text-neutral-400">
+                          {flagshipProject.category}
+                        </span>
                       </div>
 
-                      {/* Text Details */}
-                      <div
-                        className={`lg:col-span-5 flex flex-col justify-between ${
-                          isEven ? 'lg:order-1' : 'lg:order-2'
+                      <h3 className="font-display font-black text-2xl sm:text-[28px] tracking-tight text-[#141210] dark:text-[#F4F1EA] leading-[1.12]">
+                        {flagshipProject.title}
+                      </h3>
+
+                      <p className="mt-3.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                        {flagshipProject.description}
+                      </p>
+
+                      {flagshipProject.metrics && flagshipProject.metrics.length > 0 && (
+                        <div className="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-neutral-200 dark:border-white/10 font-mono">
+                          {flagshipProject.metrics.map((metric, mIdx) => (
+                            <div key={mIdx} className="min-w-0">
+                              <span className="block text-[9.5px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
+                                {metric.label}
+                              </span>
+                              <span className="mt-0.5 block text-[11px] font-bold text-[#141210] dark:text-[#F4F1EA] truncate">
+                                {metric.value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="mt-4 pt-3.5 border-t border-neutral-200/80 dark:border-white/10">
+                        <p className="font-mono text-[11px] font-medium text-neutral-600 dark:text-bone leading-relaxed">
+                          {flagshipProject.tags.join(' · ')}
+                        </p>
+                      </div>
+                    </div>
+
+                    {renderProjectActions(flagshipProject)}
+                  </div>
+                </motion.article>
+              )}
+
+              {/* 2. 2-Column Editorial Case-Study Card Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
+                <AnimatePresence mode="popLayout">
+                  {gridProjects.map((project, idx) => {
+                    const displayNum = showFlagshipSpread ? idx + 2 : idx + 1;
+                    const formattedIndex = String(displayNum).padStart(2, '0');
+                    const isHighlighted = highlightedProjectId === project.id;
+
+                    return (
+                      <motion.article
+                        id={`project-card-${project.id}`}
+                        key={project.id}
+                        layout="position"
+                        initial={{ opacity: 0, y: 22 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.97 }}
+                        transition={{
+                          duration: 0.5,
+                          delay: idx * 0.04,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className={`flex flex-col rounded-[28px] overflow-hidden border bg-white dark:bg-ink-panel transition-all duration-300 scroll-mt-28 ${
+                          isHighlighted
+                            ? 'border-amber-500 ring-2 ring-amber-500/45'
+                            : 'border-neutral-200 dark:border-white/15 hover:border-black dark:hover:border-white/40'
                         }`}
                       >
-                        <div>
-                          {/* Monospace Tag (Zero em-dash per R-02) */}
-                          <div className="flex items-center gap-2 mb-3">
-                            <span className="px-3 py-1 rounded-full border border-neutral-300 dark:border-white/15 bg-neutral-100 dark:bg-ink-raised font-sans text-[10.5px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-[0.08em]">
-                              [ {formattedIndex} ] · {project.category}
-                            </span>
-                          </div>
+                        {renderShowcaseFrame(project, formattedIndex, false)}
 
-                          {/* Project Title */}
-                          <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-black dark:text-white leading-tight">
-                            {project.title}
-                          </h3>
-
-                          {/* Description Paragraph */}
-                          <p className="mt-4 text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed font-normal">
-                            {project.description}
-                          </p>
-
-                          {/* Real Project Metrics */}
-                          {project.metrics && project.metrics.length > 0 && (
-                            <div className="grid grid-cols-3 gap-2 mt-5 py-3 px-3.5 rounded-2xl border border-neutral-200 dark:border-white/15 bg-neutral-50 dark:bg-ink-panel font-mono text-[11px]">
-                              {project.metrics.map((metric, mIdx) => (
-                                <div key={mIdx}>
-                                  <span className="block text-[10px] text-neutral-600 dark:text-neutral-400 uppercase">
-                                    {metric.label}
-                                  </span>
-                                  <span className="font-bold text-black dark:text-white truncate block">
-                                    {metric.value}
-                                  </span>
-                                </div>
-                              ))}
+                        <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2 mb-3">
+                              {project.highlight && (
+                                <span className="px-2.5 py-0.5 rounded-full bg-amber-600/10 dark:bg-amber-500/15 border border-amber-600/20 dark:border-amber-500/25 font-mono text-[9.5px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-[0.06em]">
+                                  {project.highlight}
+                                </span>
+                              )}
+                              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.11em] text-neutral-600 dark:text-neutral-400">
+                                {project.category}
+                              </span>
                             </div>
-                          )}
 
-                          {/* Tech Stack joined with dots */}
-                          <div className="mt-5 pt-4 border-t border-neutral-200 dark:border-white/10">
-                            <span className="flex items-center gap-2 text-[10px] font-sans font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-[0.12em] mb-1.5"><span aria-hidden="true" className="h-2 w-0.5 shrink-0 rounded-full bg-amber-600 dark:bg-amber-500" />{isId ? 'Arsitektur teknologi' : 'Tech stack'}</span>
-                            <p className="font-mono text-xs font-semibold text-neutral-800 dark:text-neutral-200">
-                              {techString}
+                            <h3 className="font-display font-bold text-xl sm:text-[22px] tracking-tight text-[#141210] dark:text-[#F4F1EA] leading-snug">
+                              {project.title}
+                            </h3>
+
+                            <p className="mt-3 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                              {project.description}
                             </p>
+
+                            {project.metrics && project.metrics.length > 0 && (
+                              <div className="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-neutral-200 dark:border-white/10 font-mono">
+                                {project.metrics.map((metric, mIdx) => (
+                                  <div key={mIdx} className="min-w-0">
+                                    <span className="block text-[9.5px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
+                                      {metric.label}
+                                    </span>
+                                    <span className="mt-0.5 block text-[11px] font-bold text-[#141210] dark:text-[#F4F1EA] truncate">
+                                      {metric.value}
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+
+                            <div className="mt-4 pt-3.5 border-t border-neutral-200/80 dark:border-white/10">
+                              <p className="font-mono text-[11px] font-medium text-neutral-600 dark:text-bone leading-relaxed">
+                                {project.tags.join(' · ')}
+                              </p>
+                            </div>
                           </div>
+
+                          {renderProjectActions(project)}
                         </div>
-
-                        {/* Action Links */}
-                        <div className="mt-7 flex flex-wrap items-center gap-3">
-                          {project.githubUrl && (
-                            <a
-                              href={project.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full border border-black dark:border-white bg-black dark:bg-white text-white dark:text-black font-sans text-[10.5px] font-semibold uppercase tracking-[0.1em] hover:opacity-90 transition-opacity"
-                            >
-                              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                              </svg>
-                              <span>{isId ? 'Repositori GitHub' : 'GitHub Repo'}</span>
-                            </a>
-                          )}
-
-                          {project.demoUrl && (
-                            <a
-                              href={project.demoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised text-black dark:text-white font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:border-black dark:hover:border-white transition-colors"
-                            >
-                              <span>{isId ? 'Lihat Demo' : 'Live Demo'}</span>
-                              <ExternalLink className="w-3.5 h-3.5" />
-                            </a>
-                          )}
-
-                          {project.caseStudyUrl && !project.demoUrl && (
-                            <a
-                              href={project.caseStudyUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-neutral-300 dark:border-white/15 bg-white dark:bg-ink-raised text-black dark:text-white font-sans text-[11px] font-semibold uppercase tracking-[0.08em] hover:border-black dark:hover:border-white transition-colors"
-                            >
-                              <span>{isId ? 'Dokumentasi Proyek' : 'Project Docs'}</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </motion.article>
-                  );
-                })}
-              </AnimatePresence>
+                      </motion.article>
+                    );
+                  })}
+                </AnimatePresence>
+              </div>
             </div>
           )}
         </div>
       </div>
+
+      {/* Fullscreen Lightbox Modal with Primary/Mockup Toggle (Portaled above Navbar) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxProject && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={lightboxProject.title}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setLightboxProject(null)}
+                className="fixed inset-0 z-[90] bg-black/85 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center"
+              >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-5xl rounded-3xl overflow-hidden border border-white/15 bg-ink-panel text-[#F4F1EA] shadow-2xl flex flex-col max-h-[90dvh]"
+            >
+              {/* Modal Header */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-ink-deep">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    {lightboxProject.highlight && (
+                      <span className="px-2 py-0.5 rounded-full bg-amber-500/15 font-mono text-[10px] font-bold text-amber-400 uppercase">
+                        {lightboxProject.highlight}
+                      </span>
+                    )}
+                    <h3 className="font-display font-bold text-sm sm:text-base truncate">
+                      {lightboxProject.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  {lightboxProject.secondaryImageUrl && (
+                    <div
+                      role="group"
+                      aria-label={isId ? 'Ganti tampilan gambar' : 'Switch preview mode'}
+                      className="inline-flex items-center p-1 rounded-full border border-white/15 bg-ink-raised text-[10.5px] font-semibold"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setLightboxVariant('primary')}
+                        aria-pressed={lightboxVariant === 'primary'}
+                        className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                          lightboxVariant === 'primary'
+                            ? 'bg-white text-black'
+                            : 'text-neutral-300 hover:text-white'
+                        }`}
+                      >
+                        {lightboxProject.visualMode === 'browser'
+                          ? isId
+                            ? 'Tampilan Live'
+                            : 'Live View'
+                          : isId
+                          ? 'Utama'
+                          : 'Primary'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLightboxVariant('secondary')}
+                        aria-pressed={lightboxVariant === 'secondary'}
+                        className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                          lightboxVariant === 'secondary'
+                            ? 'bg-white text-black'
+                            : 'text-neutral-300 hover:text-white'
+                        }`}
+                      >
+                        {isId ? 'Mockup' : 'Mockup'}
+                      </button>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setLightboxProject(null)}
+                    aria-label={isId ? 'Tutup pratinjau' : 'Close preview'}
+                    className="w-9 h-9 rounded-full border border-white/20 bg-ink-raised text-white hover:border-white flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Modal Image Viewport */}
+              <div className="relative flex-1 overflow-auto bg-ink-deep p-3 sm:p-5 flex items-center justify-center">
+                <img
+                  src={
+                    lightboxVariant === 'secondary' && lightboxProject.secondaryImageUrl
+                      ? lightboxProject.secondaryImageUrl
+                      : lightboxProject.imageUrl
+                  }
+                  alt={lightboxProject.imageAlt ?? lightboxProject.title}
+                  className="max-h-[68dvh] w-auto rounded-2xl border border-white/10 object-contain"
+                />
+              </div>
+
+              {/* Modal Footer Links */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-white/10 bg-ink-panel text-xs">
+                <span className="font-mono text-[11px] text-neutral-400">
+                  {lightboxProject.tags.join(' · ')}
+                </span>
+                <div className="flex items-center gap-2">
+                  {lightboxProject.demoUrl && (
+                    <a
+                      href={lightboxProject.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 min-h-[36px] rounded-full bg-white text-black font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] hover:bg-neutral-200 transition-colors"
+                    >
+                      <span>{isId ? 'Buka Live' : 'Open Live'}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                  {lightboxProject.githubUrl && (
+                    <a
+                      href={lightboxProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 min-h-[36px] rounded-full border border-white/20 text-white font-sans text-[10.5px] font-semibold uppercase tracking-[0.08em] hover:border-white transition-colors"
+                    >
+                      <GithubIcon className="w-3 h-3" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 };
